@@ -52,5 +52,20 @@ window.GRAF = (function(){
     if (o.nivel >= 9) s += '<text x="180" y="186" font-size="10.5" text-anchor="middle" fill="#A32A1E" font-style="italic">San Bernardo: «la venida intermedia es el camino de la primera a la última»</text>';
     return s + '</svg>';
   }
-  return { corona: corona, ano: ano, venidas: venidas };
+  function cadena(o){
+    var P = [["Jesús", "llama", "#F2B45A"], ["Andrés", "lo sigue", "#C8463F"], ["Pedro", "es invitado", "#E9C98E"], ["La Iglesia", "anuncia", "#B7A6E6"], ["Tú", "eres enviado", "#4C9A5B"]];
+    var s = '<svg viewBox="0 0 380 170" xmlns="http://www.w3.org/2000/svg" style="' + F + '">';
+    P.forEach(function(q, k){
+      var x = 38 + k * 76;
+      if (k < 4) s += '<path d="M' + (x + 26) + ' 78 H' + (x + 50) + '" stroke="#3B2F63" stroke-width="2.4"/><path d="M' + (x + 50) + ' 78 l-8 -5 v10z" fill="#3B2F63"/>';
+      s += '<circle cx="' + x + '" cy="78" r="26" fill="' + col(q[2], o) + '" stroke="#3B2F63" stroke-width="2.4"/>';
+      s += '<circle cx="' + x + '" cy="70" r="7" fill="' + (o.pintar ? "#FFFFFF" : "#FFF6DC") + '" stroke="#3B2F63" stroke-width="1.6"/><path d="M' + (x - 11) + ' 92 q11 -16 22 0" fill="none" stroke="#3B2F63" stroke-width="1.6"/>';
+      s += '<text x="' + x + '" y="124" font-size="12" font-weight="700" text-anchor="middle" fill="#3B2F63">' + q[0] + '</text>';
+      if (o.nivel >= 3) s += '<text x="' + x + '" y="139" font-size="10" text-anchor="middle" fill="#3B2F63">' + q[1] + '</text>';
+    });
+    s += '<text x="190" y="26" font-size="12" text-anchor="middle" fill="#A32A1E" font-weight="700">' + (o.nivel >= 3 ? "La cadena del anuncio: «Hemos encontrado al Mesías» (Jn 1,41)" : "Jesús me llama") + '</text>';
+    if (o.nivel >= 5) s += '<text x="190" y="160" font-size="10" text-anchor="middle" fill="#3B2F63" font-style="italic">«¿Cómo creerán si nadie les anuncia?» (Rom 10,14)</text>';
+    return s + '</svg>';
+  }
+  return { corona: corona, ano: ano, venidas: venidas, cadena: cadena };
 })();

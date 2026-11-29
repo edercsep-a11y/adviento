@@ -205,16 +205,60 @@ window.GUIA.grupo = {
 };
 
 window.GUIA.profundiza = {
+  intro: "Este momento te ayuda a entender lo que celebramos y, sobre todo, a vivirlo. Recórrelo en cinco estaciones —Biblia, teología, liturgia, Padres de la Iglesia y vida espiritual—, pon a prueba lo aprendido, ora con la Palabra y elige tus compromisos para la semana.",
+  tiempo: "30 a 40 minutos",
+  objetivos: ["Comprender qué significa Adviento y las tres venidas de Cristo.", "Descubrir en Mc 13 que velar es una actitud de amor, no de miedo.", "Elegir compromisos concretos para vivir despierto esta primera semana."],
+  empezar: { t: "Piensa en una espera", p: "Recuerda la última vez que esperaste a alguien muy querido: un hijo que nacía, un amigo que volvía de viaje, una visita importante. Antes de que llegara limpiaste, preparaste, miraste el reloj y estuviste atento a la puerta. El Adviento es eso mismo: preparar la casa del corazón, porque Alguien viene.", q: "¿Qué tendría que ordenar o preparar en mi vida para recibir a Jesús esta Navidad?" },
   mapa: [["Biblia", "«¡Velen!» (Mc 13)"], ["Teología", "Vino, viene, vendrá"], ["Liturgia", "Empieza el año"], ["Padres", "Tres venidas"], ["Vida", "Un corazón despierto"]],
   cartas: {
-    b: { t: "La Palabra: el portero que vela", pts: ["El dueño se va de viaje y confía a cada servidor su tarea (Mc 13,34).", "Cuatro veces resuena «velen». Las cuatro vigilias: atardecer, medianoche, canto del gallo y amanecer.", "Isaías suplica: «Ojalá rasgaras el cielo y bajaras» (Is 63,19).", "Pablo: no nos falta ningún don mientras esperamos al Señor (1Cor 1,7)."], dato: "Marcos 13 es llamado el «pequeño apocalipsis»: no busca asustar, sino despertar." },
-    t: { t: "La fe: Cristo vino, viene y vendrá", pts: ["Primera venida: en la humildad de Belén.", "Venida de cada día: en la Palabra, los sacramentos, la comunidad y el pobre.", "Venida gloriosa: al final de la historia.", "La esperanza es virtud teologal: confiamos en las promesas de Cristo apoyados en la gracia, no en nuestras fuerzas (Catecismo 1817)."], dato: "Catecismo 524: al celebrar cada año el Adviento, la Iglesia actualiza la espera del Mesías." },
-    l: { t: "La liturgia: un año nuevo", pts: ["Hoy comienza el año litúrgico; los domingos leemos el ciclo B (san Marcos).", "Morado: espera y conversión. El tercer domingo puede usarse el rosa.", "Los domingos de Adviento no se canta el Gloria: resonará en Navidad.", "Dos etapas: hasta el 16 de diciembre, la venida final; del 17 al 24, la Navidad."], dato: "La corona nació en el norte de Europa y hoy se bendice en toda la Iglesia." },
-    p: { t: "Los Padres: tres venidas", pts: ["San Cirilo de Jerusalén (siglo IV): Cristo vino en humildad y vendrá en gloria.", "San Bernardo (siglo XII): hay una venida intermedia, oculta, en el espíritu y el poder, a quien guarda su Palabra."], cita: { t: "La venida intermedia es como un camino por el que se va de la primera a la última.", a: "San Bernardo, Sermón 5 de Adviento" } },
-    e: { t: "La vida: un corazón despierto", pts: ["Velar no es vivir con miedo: es atención amorosa.", "Lo que nos adormece: la rutina, la dispersión y vivir sin rezar.", "Lo que mantiene la lámpara encendida: un momento fijo de oración, la Palabra diaria y la caridad concreta."], dato: "Pregúntate hoy: ¿qué me «duerme» por dentro?" }
+    b: { t: "La Palabra: el portero que vela",
+      intro: "El Evangelio de hoy cierra el discurso de Jesús sobre los últimos tiempos (Mc 13). Jesús no da fechas: nadie sabe el día ni la hora. En su lugar cuenta una parábola breve: un hombre se va de viaje, deja su casa a sus servidores, da a cada uno su tarea y al portero le manda velar. La espera cristiana no es cruzarse de brazos: es cuidar la casa y cumplir la tarea recibida.",
+      pts: ["El dueño confía a cada servidor su tarea (Mc 13,34): nadie queda sin misión.", "Las cuatro vigilias de la noche —atardecer, medianoche, canto del gallo y amanecer— recuerdan que el Señor puede llegar en cualquier etapa de la vida.", "Isaías suplica: «Ojalá rasgaras el cielo y bajaras» (Is 63,19). El Adviento nace de ese deseo.", "El salmo responde: «Oh Dios, restáuranos, que brille tu rostro y nos salve» (Sal 79).", "Pablo anima: no nos falta ningún don mientras esperamos al Señor (1Cor 1,7)."],
+      dato: "Marcos 13 es llamado el «pequeño apocalipsis»: no busca asustar, sino despertar.",
+      pensar: "¿Cuál es la «tarea» que el Señor me ha confiado en su casa: mi familia, mi trabajo, mi comunidad?" },
+    t: { t: "La fe: Cristo vino, viene y vendrá",
+      intro: "Adviento viene del latín adventus: venida. La Iglesia confiesa que Cristo vino en la carne, viene hoy y vendrá en gloria. El Adviento une las tres: hace memoria agradecida de Belén, nos abre a la presencia del Señor en el presente y despierta el deseo de su venida final. Por eso es, ante todo, tiempo de esperanza.",
+      pts: ["Primera venida: en la humildad de Belén, hecho uno de nosotros.", "Venida de cada día: en la Palabra, los sacramentos, la comunidad y el pobre.", "Venida gloriosa: al final de la historia, para llevar todo a plenitud.", "La esperanza es virtud teologal: confiamos en las promesas de Cristo apoyados en la gracia, no en nuestras fuerzas (Catecismo 1817)."],
+      dato: "Catecismo 524: al celebrar cada año el Adviento, la Iglesia actualiza la espera del Mesías y renueva el deseo de su segunda venida.",
+      pensar: "¿Cuál de las tres venidas tengo más olvidada? ¿Cómo la puedo recordar esta semana?" },
+    l: { t: "La liturgia: un año nuevo",
+      intro: "Con este domingo empieza un nuevo año para la Iglesia. El Adviento dura cuatro domingos y tiene un doble carácter: prepara la Navidad, en la que recordamos la primera venida, y dirige la mirada hacia la segunda venida de Cristo. Los signos nos educan sin palabras: el color morado, la sobriedad del adorno y la corona que crece en luz cada semana.",
+      pts: ["Hoy comienza el año litúrgico; los domingos leemos el ciclo B, con el Evangelio de san Marcos.", "Morado: espera y conversión. El tercer domingo, de la alegría, puede usarse el rosa.", "Los domingos de Adviento no se canta el Gloria: lo guardamos para la Nochebuena.", "Dos etapas: hasta el 16 de diciembre miramos la venida final; del 17 al 24, la Navidad."],
+      dato: "La corona nació en el norte de Europa: el círculo habla de la eternidad de Dios y el verde, de la esperanza que no muere.",
+      pensar: "¿Qué signo de Adviento puedo poner en mi casa, mi escritorio o mi celular?" },
+    p: { t: "Los Padres: tres venidas",
+      intro: "Los Padres de la Iglesia enseñaron a vivir el Adviento como un camino entre dos venidas. San Cirilo de Jerusalén, en sus catequesis a quienes se preparaban para el bautismo, distinguía la venida humilde de Belén y la gloriosa del fin de los tiempos. Siglos después, san Bernardo de Claraval descubrió una tercera, escondida, que sucede hoy en el corazón.",
+      pts: ["San Cirilo de Jerusalén (siglo IV): Cristo vino en humildad y vendrá en gloria; anunciamos las dos venidas.", "San Bernardo (siglo XII): hay una venida intermedia, oculta, en el espíritu y el poder, para quien guarda su Palabra.", "Esa venida intermedia es la que hace posible esperar la última sin miedo."],
+      cita: { t: "La venida intermedia es como un camino por el que se va de la primera a la última.", a: "San Bernardo, Sermón 5 de Adviento" },
+      pensar: "¿En qué momento de mi vida sentí que el Señor «llegaba» a mi corazón?" },
+    e: { t: "La vida: un corazón despierto",
+      intro: "Velar es la actitud de quien ama: la madre que vela al hijo enfermo, el centinela que cuida la ciudad, el amigo que espera en la estación. Jesús no quiere discípulos asustados, sino despiertos: atentos a su presencia, sensibles a quienes sufren y libres de lo que adormece el corazón.",
+      pts: ["Velar no es vivir con miedo: es atención amorosa.", "Lo que nos adormece: la rutina, la prisa, la dispersión de las pantallas y vivir sin rezar.", "Lo que mantiene la lámpara encendida: un momento fijo de oración, la Palabra diaria y la caridad concreta.", "Esta primera semana es para revisar qué nos duerme y elegir qué encender."],
+      dato: "Un truco sencillo: pon una alarma a las 10:00 p. m. y conviértela en tu «vigilia» diaria con el encuentro de Divina Data.",
+      pensar: "¿Qué me «duerme» por dentro y qué voy a encender esta semana?" }
   },
+  pausa: { t: "Lo que les digo a ustedes lo digo a todos: ¡velen!", ref: "Mc 13,37", pasos: ["Lee la frase en voz alta, despacio.", "Cierra los ojos treinta segundos y respira.", "Repite «Ven, Señor Jesús» pensando en una persona que amas.", "Escribe la frase en un papel y ponla donde la veas cada día."] },
+  mitos: [["Una cuenta regresiva para las compras.", "Un camino para preparar el corazón a Cristo que viene."], ["Un tiempo triste, como una pequeña Cuaresma.", "Una espera alegre, sobria y llena de esperanza."], ["Esperar el fin del mundo con miedo.", "Velar con amor, confiando en el Señor que salva."], ["Algo solo para niños y para armar el nacimiento.", "Un tiempo para toda la Iglesia: mira a Belén y a la venida final."], ["Esperar sin hacer nada.", "Cumplir con amor la tarea que el Señor nos confió."]],
+  quiz: [
+    ["La palabra Adviento significa…", ["Penitencia", "Venida", "Nacimiento"], 1],
+    ["Para san Bernardo, la venida «intermedia» de Cristo es…", ["La de Belén", "La del fin del mundo", "La oculta, en quien guarda su Palabra"], 2],
+    ["El color litúrgico del Adviento es…", ["Verde", "Morado", "Blanco"], 1],
+    ["Los domingos de Adviento no se canta el…", ["Gloria", "Aleluya", "Santo"], 0],
+    ["En el ciclo B los domingos leemos sobre todo a san…", ["Mateo", "Marcos", "Lucas"], 1],
+    ["«Maranatha» quiere decir…", ["Ven, Señor", "Paz a ustedes", "Así sea"], 0]
+  ],
   glosario: [["Adviento", "Del latín adventus: llegada, venida."], ["Parusía", "La venida gloriosa de Cristo al final de la historia."], ["Escatología", "Reflexión sobre las realidades últimas: muerte, juicio, vida eterna y venida de Cristo."], ["Vigilia", "Cada una de las cuatro partes en que se dividía la noche."], ["Maranatha", "Expresión aramea: «Ven, Señor» (1Cor 16,22; Ap 22,20)."]],
   lectio: [["Lectura", "Lee Mc 13,33-37 despacio, dos veces. Subraya la palabra que más se repite."], ["Meditación", "¿En qué «vigilia» de tu vida estás: atardecer, medianoche, canto del gallo o amanecer?"], ["Oración", "Habla con el Señor sobre la tarea que te ha confiado en tu casa, tu trabajo o tu comunidad."], ["Contemplación y acción", "Quédate un minuto en silencio y elige un gesto para mantener encendida tu lámpara."]],
+  examen: ["¿Dedico cada día un tiempo fijo a la oración, aunque sea breve?", "¿Escucho la Palabra de Dios o la dejo para «cuando tenga tiempo»?", "¿Cumplo con amor la tarea que se me ha confiado en casa y en el trabajo?", "¿Dejo que la prisa, el ruido o las pantallas me hagan olvidar a los demás?", "¿Hay alguien a quien necesito perdonar, o pedir perdón, antes de Navidad?", "¿Estoy atento a los enfermos, los pobres y los que están solos cerca de mí?"],
+  compromisos: [
+    ["Oración", ["Cinco minutos de oración al despertar.", "Rezar cada día la ruta de oración de Divina Data.", "Visitar al Santísimo una vez esta semana."]],
+    ["Palabra", ["Leer el Evangelio del día.", "Hacer la lectio divina de esta página.", "Leer completo el capítulo 13 de san Marcos."]],
+    ["Caridad", ["Llamar a alguien que está solo.", "Un servicio en casa sin que me lo pidan.", "Visitar a un enfermo o a un anciano."]],
+    ["Sobriedad", ["Una hora al día sin redes sociales.", "Una semana sin compras innecesarias.", "Ayunar de algo que me gusta y donar lo ahorrado."]],
+    ["Reconciliación", ["Pedir perdón por una falta de hoy.", "Hacer cada noche el examen de conciencia.", "Confesarme antes de Navidad."]]
+  ],
+  semana: [["Lun 30", "San Andrés: invita a una persona al encuentro de las 10:00 p. m."], ["Mar 1", "Da gracias por tres cosas sencillas del día."], ["Mié 2", "Comparte un alimento con quien lo necesita."], ["Jue 3", "Haz hoy algo que vienes postergando."], ["Vie 4", "Reza por un enfermo y pide luz para una situación difícil."], ["Sáb 5", "Reza por las vocaciones y ofrece una ayuda en tu parroquia."], ["Dom 6", "Prepara la segunda vela y revisa tu semana."]],
   conversar: ["¿Qué nos «duerme» como familia, pareja o comunidad?", "¿Dónde hemos visto este año al Señor que viene cada día?", "¿Qué gesto concreto vamos a vivir juntos esta semana?"],
+  llevar: { t: "Velar no es tener miedo: es amar despierto.", p: "El Señor que vino en Belén viene hoy a tu vida y vendrá en gloria. Mantén encendida tu lámpara." },
   graf: "venidas"
 };
