@@ -294,14 +294,14 @@ svg{display:block}
 }
 
 /* ---------- 4. Hoja del día vivido ---------- */
-.vivido{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:clamp(10px,3vw,40px);background:rgba(8,6,18,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ventana-vivido{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:clamp(10px,3vw,40px);background:rgba(8,6,18,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .vivido-caja{position:relative;width:min(100%,1120px);max-height:100%;overflow:auto;border-radius:12px;background:var(--noche-2);border:1px solid rgba(242,235,221,.2)}
-.vivido.abre .vivido-caja{animation:abre .6s var(--salida) both}
+.ventana-vivido.abre .vivido-caja{animation:abre .6s var(--salida) both}
 @keyframes abre{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .v-cab{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:20px;padding:22px clamp(18px,3.4vw,48px) 18px;background:var(--noche-2);border-bottom:1px solid var(--filete)}
 .sello-anim{width:clamp(66px,7vw,92px);flex:none}
 .sello-anim img{width:100%;height:auto}
-.vivido.abre .sello-anim{animation:sella .9s cubic-bezier(.2,1.4,.4,1) .2s both}
+.ventana-vivido.abre .sello-anim{animation:sella .9s cubic-bezier(.2,1.4,.4,1) .2s both}
 @keyframes sella{from{opacity:0;transform:scale(1.7) rotate(-10deg)}to{opacity:1;transform:none}}
 .v-cab .rubrica{font-size:20px}
 .v-cab h2{font-family:var(--display);font-weight:600;font-size:clamp(32px,3.6vw,52px);line-height:1;margin:2px 0 0}
@@ -416,7 +416,7 @@ svg{display:block}
 </section>
 
 <!-- 4. Hoja del día vivido -->
-<div class="vivido" id="vVivido" role="dialog" aria-modal="true" aria-labelledby="vivTit" hidden>
+<div class="ventana-vivido" id="vVivido" role="dialog" aria-modal="true" aria-labelledby="vivTit" hidden>
   <div class="vivido-caja">
     <header class="v-cab">
       <div class="sello-anim"><img src="/adviento/img/sello-blanco.png" alt="" width="497" height="600"></div>
@@ -438,11 +438,11 @@ svg{display:block}
 
 <div class="aviso" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/adviento/dias.js?v=20261129a"></script>
-<script src="/adviento/encendido.js?v=20261129a"></script>
-<script src="/adviento/ruta.js?v=20261129a"></script>
-<script src="/adviento/encuentro-datos.js?v=20261129a"></script>
-<script src="/adviento/resumen.js?v=20261129a"></script>
-<script src="/adviento/encuentro.js?v=20261129a"></script>
+<script src="/adviento/dias.js?v=20261129b"></script>
+<script src="/adviento/encendido.js?v=20261129b"></script>
+<script src="/adviento/ruta.js?v=20261129b"></script>
+<script src="/adviento/encuentro-datos.js?v=20261129b"></script>
+<script src="/adviento/resumen.js?v=20261129b"></script>
+<script src="/adviento/encuentro.js?v=20261129b"></script>
 </body>
 </html>

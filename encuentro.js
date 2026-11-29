@@ -168,7 +168,7 @@
     else { encender(velasSala, 0); velasSala.forEach(function(g, k){ if (k < sem) setTimeout(function(){ g.classList.remove("apagada"); }, 300 + k * 420); }); }
     var iHoy = D.findIndex(function(d){ return d.f === HOY; });
     var sig = siguientePorVivir();
-    var i = iHoy >= 0 && !vividos[D[iHoy].f] ? iHoy : (sig >= 0 ? sig : (HOY < A.inicio ? 0 : D.length - 1)), d = D[i];
+    var i = iHoy >= 0 && !vividos[D[iHoy].f] ? iHoy : (sig >= 0 ? sig : (iHoy >= 0 ? iHoy : (HOY < A.inicio ? 0 : D.length - 1))), d = D[i];
     var que = d.f === HOY ? "Esta noche, a las 10:00 p. m." : (HOY < A.inicio ? "Empezamos el domingo 29 de noviembre" : (n ? "Continúa tu camino" : "Empieza tu camino"));
     var puede = abierto(d);
     $("#destacado").innerHTML = '<p class="rubrica">' + que + '</p><h2>Día ' + (i + 1) + ': ' + esc(d.titulo) + '</h2><p class="cel">' + esc(DIA.mayus(DIA.fechaLarga(d.f))) + ', ' + esc(d.cel) + '</p>' +
