@@ -66,19 +66,37 @@ h1{font-family:var(--display);font-weight:600;font-size:34pt;line-height:1;margi
 .r-preg{margin:0;padding-left:5mm;display:grid;gap:1.4mm;list-style:upper-roman}
 .r-preg li::marker{color:var(--rubrica);font-family:var(--display);font-weight:600}
 .r-ancho{grid-column:1/-1}
-.r-jac{border-top:0;border:.8pt solid var(--oro-claro);border-radius:2.5mm;background:rgba(233,201,142,.16);padding:3.4mm 5mm;margin:1mm 0 3mm;display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.r-jac{border-top:0;border:.8pt solid var(--oro-claro);border-radius:2.5mm;background:rgba(233,201,142,.16);padding:3.4mm 5mm;margin:1mm 0 3mm;display:grid;grid-template-columns:1.1fr 1fr;gap:6mm}
 .r-jac h3{font-size:11.6pt}
 .r-jac .r-grande{font-size:15pt}
 .r-jac small{display:block;font-size:8.4pt;color:var(--tinta-2);margin-top:1mm}
-.retos-cab{grid-column:1/-1;border-top:0;padding:0 0 1mm}
-.retos-cab h2{font-family:var(--display);font-weight:600;font-size:22pt;line-height:1;margin:0 0 1.5mm;color:var(--tinta)}
-.retos-cab p{margin:0;color:var(--tinta-2);font-size:9.6pt}
-.r-tabla{width:100%;border-collapse:collapse;font-size:9.3pt;line-height:1.34}
-.r-tabla th{text-align:left;vertical-align:top;width:31%;padding:1.3mm 3mm 1.3mm 0;font-weight:700;color:var(--violeta);font-size:8.8pt}
-.r-tabla td{vertical-align:top;padding:1.3mm 0}
-.r-tabla tr + tr th,.r-tabla tr + tr td{border-top:.4pt solid rgba(30,24,56,.1)}
-.r-tabla .casilla{display:inline-block;width:3mm;height:3mm;border:.6pt solid var(--tinta-2);border-radius:.6mm;margin-right:1.6mm;vertical-align:-.4mm}
-.mi-reto i{display:block;height:8mm;border-bottom:.5pt solid rgba(30,24,56,.2)}
+.veces{display:flex;gap:3mm;margin-top:2mm;font-size:8.4pt;color:var(--tinta-2)}
+.veces span{display:inline-flex;align-items:center;gap:1.2mm}
+.casilla{display:inline-block;flex:none;width:3.4mm;height:3.4mm;border:.7pt solid var(--tinta-2);border-radius:.8mm;background:#fff}
+/* retos */
+.retos-cab{grid-column:1/-1;border-top:.6pt solid var(--linea);padding:4mm 0 2mm}
+.retos-cab h2{font-family:var(--display);font-weight:600;font-size:23pt;line-height:1;margin:0 0 1mm;color:var(--tinta)}
+.retos-cab .lema{margin:0 0 3mm;color:var(--tinta-2);font-size:9.6pt}
+.pasos3{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:0;padding:0;list-style:none}
+.pasos3 li{display:flex;gap:2.4mm;align-items:flex-start;background:#fff;border-radius:2mm;padding:2.4mm 3mm;font-size:8.8pt;line-height:1.3;box-shadow:0 0 0 .5pt rgba(30,24,56,.12)}
+.pasos3 b{flex:none;display:grid;place-items:center;width:6mm;height:6mm;border-radius:50%;background:var(--rubrica);color:#fff;font-family:var(--display);font-size:11pt}
+.grupo{grid-column:1/-1;break-inside:avoid;padding:3mm 0 1mm;border-top:0}
+.grupo-cab{display:flex;align-items:center;gap:2.6mm;margin:0 0 2.2mm}
+.grupo-cab .ico{flex:none;display:grid;place-items:center;width:8mm;height:8mm;border-radius:2mm;background:var(--g);color:#fff}
+.grupo-cab .ico svg{width:5mm;height:5mm}
+.grupo-cab h3{margin:0;font-family:var(--display);font-weight:600;font-size:14pt;color:var(--tinta);font-style:normal}
+.grupo-cab p{margin:0 0 0 auto;font-size:8.2pt;color:var(--tinta-2);font-style:italic}
+.tarjetas{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:2mm}
+.tarj{position:relative;display:flex;gap:2.4mm;background:#fff;border-radius:2mm;padding:2.2mm 2.6mm 2.4mm 3.2mm;box-shadow:0 0 0 .5pt rgba(30,24,56,.12);border-left:1.6mm solid var(--g)}
+.tarj .casilla{margin-top:.6mm}
+.tarj b{display:block;font-size:8pt;letter-spacing:.01em;color:var(--g);margin-bottom:.5mm}
+.tarj span{display:block;font-size:9pt;line-height:1.32;color:var(--tinta)}
+.g-edad{--g:#5A3E9E}.g-vida{--g:#A32A1E}.g-fam{--g:#9A6420}.g-cole{--g:#2F6B4F}
+.mi-reto{grid-column:1/-1;break-inside:avoid;border-top:0;padding:3mm 0 1mm}
+.mi-reto .caja-reto{background:#fff;border-radius:2mm;box-shadow:0 0 0 .5pt rgba(30,24,56,.14);padding:3mm 4mm;display:grid;grid-template-columns:2fr 1fr 1fr;gap:5mm}
+.mi-reto .campo b{display:block;font-size:8.4pt;color:var(--rubrica);margin-bottom:1mm}
+.mi-reto .campo i{display:block;height:7mm;border-bottom:.5pt solid rgba(30,24,56,.25)}
+.mi-reto .hecho{grid-column:1/-1;display:flex;align-items:center;gap:2mm;font-size:8.8pt;color:var(--tinta-2)}
 .notas{grid-column:1/-1;break-inside:avoid;border-top:.6pt solid var(--linea);padding:3.2mm 0 0}
 .notas h3{margin:0 0 .5mm;font-family:var(--display);font-style:italic;font-weight:600;font-size:12.6pt;color:var(--rubrica)}
 .notas i{display:block;height:8.5mm;border-bottom:.5pt solid rgba(30,24,56,.2)}
@@ -117,16 +135,32 @@ h1{font-family:var(--display);font-weight:600;font-size:34pt;line-height:1;margi
     return pg.querySelector(".hoja");
   }
   var RT = (window.RETOS || {})[x.f], ET = window.RETOS_ETQ;
-  function tabla(etq, filas){ return '<table class="r-tabla"><tbody>' + filas.map(function(t, k){ return '<tr><th>' + esc(etq[k]) + '</th><td><span class="casilla"></span>' + esc(t) + '</td></tr>'; }).join("") + '</tbody></table>'; }
-  var jac = RT ? '<section class="r-bloque r-ancho r-jac"><div><h3>Jaculatoria del día</h3><p class="r-grande">«' + esc(RT.jac) + '»</p><small>Repítela en silencio varias veces durante el día.</small></div>' +
+  var ICOS = {
+    edad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 21v-1a6 6 0 0 1 12 0v1"/><circle cx="18" cy="9" r="2.2"/><path d="M16 21v-.5a4 4 0 0 1 6-3.5"/></svg>',
+    vida: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg>',
+    fam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',
+    cole: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l10-5 10 5-10 5Z"/><path d="M6 10.5V16c2 2 10 2 12 0v-5.5"/></svg>'
+  };
+  function grupo(cls, ico, tit, nota, etq, filas, cols){
+    return '<section class="grupo ' + cls + '"><div class="grupo-cab"><span class="ico">' + ico + '</span><h3>' + tit + '</h3>' + (nota ? '<p>' + nota + '</p>' : '') + '</div>' +
+      '<div class="tarjetas" style="--cols:' + (cols || 2) + '">' + filas.map(function(t, k){ return '<div class="tarj"><span class="casilla"></span><div><b>' + esc(etq[k]) + '</b><span>' + esc(t) + '</span></div></div>'; }).join("") + '</div></section>';
+  }
+  var jac = RT ? '<section class="r-bloque r-ancho r-jac"><div><h3>Jaculatoria del día</h3><p class="r-grande">«' + esc(RT.jac) + '»</p>' +
+      '<div class="veces"><span><i class="casilla"></i>Al despertar</span><span><i class="casilla"></i>Al mediodía</span><span><i class="casilla"></i>Antes de dormir</span></div></div>' +
     '<div><h3>Frase para hoy</h3><p class="r-grande">«' + esc(RT.frase.t) + '»</p><small>' + esc(RT.frase.a) + '</small></div></section>' : '';
-  var retos = RT ? '<section class="r-bloque retos-cab"><h2>Retos y compromisos de Adviento</h2><p>Busca tu reto según tu edad, tu estado de vida, tu familia o tu grado escolar, y marca la casilla cuando lo cumplas. Puedes hacerlo solo, pero el Adviento se vive mejor juntos: cada noche a las 10:00 p. m.</p></section>' +
-    '<section class="r-bloque r-ancho"><h3>Según tu edad</h3>' + tabla(ET.edad, RT.edad) + '</section>' +
-    '<section class="r-bloque r-ancho"><h3>Según tu estado de vida y tu comunidad</h3>' + tabla(ET.vida, RT.vida) + '</section>' +
-    '<section class="r-bloque r-ancho"><h3>En familia, según cuántos son</h3>' + tabla(ET.fam, RT.fam) + '</section>' +
-    '<section class="r-bloque r-ancho"><h3>En el colegio: Inicial y Primaria</h3>' + tabla(ET.cole.slice(0, 9), RT.cole.slice(0, 9)) + '</section>' +
-    '<section class="r-bloque r-ancho"><h3>En el colegio: Secundaria</h3>' + tabla(ET.cole.slice(9), RT.cole.slice(9)) + '</section>' +
-    '<section class="r-bloque r-ancho mi-reto"><h3>Mi reto personal para hoy</h3><i></i><i></i></section>' : '';
+  var retos = RT ? '<section class="retos-cab"><h2>Retos y compromisos de Adviento</h2><p class="lema">Un reto para cada persona, cada familia y cada aula. Puedes hacerlo solo, pero el Adviento se vive mejor juntos.</p>' +
+      '<ol class="pasos3"><li><b>1</b><span><strong>Busca tu grupo:</strong> tu edad, tu estado de vida, tu familia o tu grado.</span></li>' +
+      '<li><b>2</b><span><strong>Haz el reto hoy</strong> y marca la casilla cuando lo cumplas.</span></li>' +
+      '<li><b>3</b><span><strong>Cuéntalo</strong> en el encuentro de las 10:00 p. m. o en el grupo de WhatsApp.</span></li></ol></section>' +
+    grupo("g-edad", ICOS.edad, "Según tu edad", "Para quien hace el camino personalmente", ET.edad, RT.edad, 2) +
+    grupo("g-vida", ICOS.vida, "Según tu estado de vida y tu comunidad", "Solteros, parejas, familias, grupos, consagrados y clero", ET.vida, RT.vida, 2) +
+    grupo("g-fam", ICOS.fam, "En familia, según cuántos son", "Repártanse los papeles", ET.fam, RT.fam, 3) +
+    grupo("g-cole", ICOS.cole, "En el colegio: Inicial", "Con ayuda de la profesora o de papá y mamá", ET.cole.slice(0, 3), RT.cole.slice(0, 3), 3) +
+    grupo("g-cole", ICOS.cole, "En el colegio: Primaria", "", ET.cole.slice(3, 9), RT.cole.slice(3, 9), 2) +
+    grupo("g-cole", ICOS.cole, "En el colegio: Secundaria", "", ET.cole.slice(9), RT.cole.slice(9), 2) +
+    '<section class="mi-reto"><div class="grupo-cab g-vida"><span class="ico" style="background:var(--oro)">' + ICOS.vida + '</span><h3>Mi reto personal para hoy</h3></div>' +
+      '<div class="caja-reto"><div class="campo"><b>¿Qué voy a hacer?</b><i></i><i></i></div><div class="campo"><b>¿Con quién?</b><i></i><i></i></div><div class="campo"><b>¿Cuándo?</b><i></i><i></i></div>' +
+      '<div class="hecho"><span class="casilla"></span>Lo cumplí. Se lo ofrezco a Jesús que viene.</div></div></section>' : '';
   var tmp = document.createElement("div");
   tmp.innerHTML = DIA.resumen(x) + retos + '<section class="notas"><h3>Lo que Dios me dijo hoy</h3><i></i><i></i><i></i></section>' +
     '<p class="cierre"><b>«Ven, Señor Jesús»</b> Maranatha. Cada noche a las 10:00 p. m. rezamos juntos.</p>';
