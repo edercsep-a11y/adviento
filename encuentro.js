@@ -187,8 +187,8 @@
       (x.santo ? '<div><h4>Palabra de los santos</h4><p>' + esc(x.santo.a) + '</p></div>' : '') +
       '<div><h4>Propósito</h4><p>' + esc(d.vivir) + '</p></div>' +
       '<div class="acciones">' + (ok
-        ? '<button class="btn vela" type="button" data-empezar="' + i + '">' + (vividos[d.f] ? 'Volver a vivir este día' : 'Empezar este día') + '</button><a class="btn linea" href="' + x.pdf + '" download="' + x.pdfNombre + '">Descargar el PDF</a><a class="btn linea" href="' + invitaWa(x) + '" target="_blank" rel="noopener">Compartir</a>' +
-          ((window.GUIAS_OK || []).indexOf(d.f) >= 0 ? '<a class="btn linea" href="/adviento/pdf/guia-docente-dia-' + (i < 9 ? "0" : "") + (i + 1) + '.pdf" download>Guía del docente</a><a class="btn linea" href="/adviento/pdf/fichas-estudiante-dia-' + (i < 9 ? "0" : "") + (i + 1) + '.pdf" download>Fichas del estudiante</a>' : '')
+        ? '<button class="btn vela" type="button" data-empezar="' + i + '">' + (vividos[d.f] ? 'Volver a vivir este día' : 'Empezar este día') + '</button><a class="btn linea" href="' + x.pdf + '" download="' + x.pdfNombre + '">Oración y profundización</a><a class="btn linea" href="' + invitaWa(x) + '" target="_blank" rel="noopener">Compartir</a>' +
+          ((window.GUIAS_OK || []).indexOf(d.f) >= 0 ? '<a class="btn linea" href="/adviento/pdf/guia-docente-dia-' + (i < 9 ? "0" : "") + (i + 1) + '.pdf" download>Guía para docentes, padres y grupos</a><a class="btn linea" href="/adviento/pdf/fichas-estudiante-dia-' + (i < 9 ? "0" : "") + (i + 1) + '.pdf" download>Fichas del estudiante</a>' : '')
         : '<span class="btn linea" aria-disabled="true">' + ICO.candado.replace('<svg', '<svg width="18" height="18"') + 'Se abre el ' + esc(DIA.fechaLarga(d.f)) + ' a las 12:00 a. m.</span>') +
       '</div></div>';
   }

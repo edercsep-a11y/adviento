@@ -686,10 +686,10 @@ footer{background:var(--papel);color:var(--tinta-suave);padding:0 clamp(18px,5vw
     return '<div class="ruta-cab"><div><p class="sala-meta">Día ' + (i + 1) + ' de 26, ' + fechaLarga(d.f) + '</p><h3>' + d.titulo + '</h3>' +
       '<p class="sala-cel"><i class="punto ' + d.color + '" aria-hidden="true"></i>' + d.cel + (d.ant ? '. Antífona: ' + d.ant : '') + '</p></div>' +
       '<button type="button" class="cerrar-x" aria-label="Cerrar la ruta del día">×</button></div>' +
-      '<div class="dia-acciones"><a class="btn linea" href="pdf/adviento-2026-dia-' + (i < 9 ? "0" : "") + (i + 1) + '.pdf" download="Adviento-2026-Dia-' + (i < 9 ? "0" : "") + (i + 1) + '-Divina-Data.pdf">Descargar el PDF</a>' +
+      '<div class="dia-acciones"><a class="btn linea" href="pdf/adviento-2026-dia-' + (i < 9 ? "0" : "") + (i + 1) + '.pdf" download="Adviento-2026-Dia-' + (i < 9 ? "0" : "") + (i + 1) + '-Divina-Data.pdf">Oración y profundización (PDF)</a>' +
         '<a class="btn linea" target="_blank" rel="noopener" href="' + enlaceWa(i) + '">Compartir</a>' +
         (A.grupo ? '<a class="btn linea" href="' + A.grupo + '" target="_blank" rel="noopener">Rezar juntos a las 10 p. m.</a>' : '') +
-        ((window.GUIAS_OK || []).indexOf(d.f) >= 0 ? '<a class="btn linea" href="pdf/guia-docente-dia-' + (i < 9 ? "0" : "") + (i + 1) + '.pdf" download>Guía del docente</a><a class="btn linea" href="pdf/fichas-estudiante-dia-' + (i < 9 ? "0" : "") + (i + 1) + '.pdf" download>Fichas del estudiante</a>' : '') + '</div>' +
+        ((window.GUIAS_OK || []).indexOf(d.f) >= 0 ? '<a class="btn linea" href="pdf/guia-docente-dia-' + (i < 9 ? "0" : "") + (i + 1) + '.pdf" download>Guía para docentes, padres y grupos</a><a class="btn linea" href="pdf/fichas-estudiante-dia-' + (i < 9 ? "0" : "") + (i + 1) + '.pdf" download>Fichas del estudiante</a>' : '') + '</div>' +
       '<p class="dia-juntos">' + ((window.ENCENDIDO || {}).juntos || "") + '</p>' +
       '<ol class="rail" aria-label="Pasos de la ruta">' + PASOS.map(function(p, k){ return '<li><button type="button" data-k="' + k + '"><b>' + (k + 1) + '</b><span>' + CORTOS[k] + '</span></button></li>'; }).join("") + '</ol>' +
       '<div class="paso" aria-live="polite"></div>' +

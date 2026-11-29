@@ -16,6 +16,11 @@ html,body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--
 .pagina{position:relative;width:210mm;height:297mm;overflow:hidden;break-after:page;background:var(--papel)}
 .pagina:last-child{break-after:auto}
 .marco{position:absolute;inset:7mm;border:.5pt solid rgba(154,100,32,.4);border-radius:3mm}
+.agua{position:absolute;left:50%;top:54%;width:118mm;transform:translate(-50%,-50%);opacity:.045;z-index:0;pointer-events:none}
+.hoja,.pie{z-index:1}
+.reto{display:flex;gap:2.4mm;align-items:flex-start;background:rgba(47,107,79,.08);border:.6pt solid rgba(47,107,79,.35);border-radius:2mm;padding:2.2mm 3mm;margin-top:2.4mm;font-size:8.9pt}
+.reto b{display:block;font-size:7.8pt;color:#2F6B4F;letter-spacing:.04em}
+.reto .casilla{flex:none;width:4mm;height:4mm;border:.7pt solid #2F6B4F;border-radius:.8mm;background:#fff;margin-top:.5mm}
 .pie{position:absolute;left:0;right:0;bottom:10mm;display:flex;justify-content:space-between;align-items:center;padding:0 15mm;font-size:7.6pt;color:var(--tinta-2)}
 .pie img{height:6mm}
 .hoja{position:absolute;left:14mm;right:14mm;top:13mm;bottom:19mm}
@@ -124,6 +129,7 @@ h2.sec i{width:5.5mm;height:5.5mm;border-radius:1.4mm;background:var(--n);displa
 <script src="encuentro-datos.js?v=20261129c"></script>
 <script src="encendido.js?v=20261129c"></script>
 <script src="resumen.js?v=20261129c"></script>
+<script src="retos.js?v=20261129c"></script>
 <script src="guia/graficos.js?v=20261129c"></script>
 <script>
 (function(){
@@ -142,7 +148,7 @@ function armar(f, i, modo){
   function pagina(clase){
     var pg = document.createElement("section"); pg.className = "pagina " + (clase || "");
     nPag++;
-    pg.innerHTML = '<div class="marco"></div>' + (clase === "portada" || clase === "cuad" ? '' : '<div class="pie"><span>divinadataoficial.com · Adviento 2026 · ' + (modo === "docente" ? "Guía del docente" : "Mi cuadernillo de Adviento") + ' · Día ' + x.n + '</span><img src="img/logo-oscuro.png" alt="Divina Data"></div>') + '<main class="hoja"></main>';
+    pg.innerHTML = '<img class="agua" src="img/sello-oscuro.png" alt=""><div class="marco"></div>' + (false ? '' : '<div class="pie"><span>divinadataoficial.com · Adviento 2026 · ' + (modo === "docente" ? "Guía del docente" : "Mi cuadernillo de Adviento") + ' · Día ' + x.n + '</span><img src="img/logo-oscuro.png" alt="Divina Data"></div>') + '<main class="hoja"></main>';
     document.getElementById("paginas").appendChild(pg);
     return pg.querySelector(".hoja");
   }
@@ -154,19 +160,19 @@ function armar(f, i, modo){
     // portada
     var h = pagina("portada");
     h.innerHTML = '<div class="pcab"><img src="img/logo-oscuro.png" alt="Divina Data"><img src="img/momento-aprender.png" alt="Momento de aprender"></div>' +
-      '<p class="ptipo">GUÍA DEL DOCENTE · DÍA ' + x.n + ' DE 26</p><h1 class="ptit">' + esc(x.titulo) + '</h1>' +
+      '<p class="ptipo">GUÍA PARA QUIEN GUÍA · DÍA ' + x.n + ' DE 26</p><p class="psub" style="margin-top:1mm">Docentes, padres de familia y jefes de grupo parroquial</p><h1 class="ptit">' + esc(x.titulo) + '</h1>' +
       '<p class="psub">' + esc(DIA.mayus(x.fecha)) + ' de 2026 · ' + esc(x.cel) + '</p>' +
       '<div class="parte"><img src="img/portada-adviento.jpg" alt=""></div>' +
       '<p class="tema" style="text-align:center;margin:2mm 10mm 0"><span>EL TEMA DE HOY</span>' + esc(G.tema) + '</p>' +
       '<div class="pdatos"><span>Evangelio: ' + esc(x.evangelio.cita) + '</span><span>Color ' + esc(x.colorNombre.toLowerCase()) + '</span><span>De Inicial a 5.º de Secundaria</span><span>14 sesiones listas para el aula</span></div>';
     // cómo usar + índice
     h = pagina("texto");
-    h.innerHTML = '<h1>Cómo usar esta guía</h1><p class="intro">Cada día del Adviento trae una sesión de aprendizaje para cada grado, desde Inicial de 3 años hasta 5.º de Secundaria. El estudiante tiene su propia ficha, lista para imprimir, pegar en el cuaderno o reunir en su cuadernillo de Adviento.</p>' +
+    h.innerHTML = '<h1>Cómo usar esta guía</h1><p class="intro">Esta guía sirve a docentes, padres de familia y jefes de grupo parroquial. Trae una sesión en familia, una para el grupo parroquial y una sesión de aprendizaje para cada grado, desde Inicial de 3 años hasta 5.º de Secundaria. El estudiante tiene su propia ficha, lista para imprimir, pegar en el cuaderno o reunir en su cuadernillo de Adviento.</p>' +
       '<div class="bloque" style="--c:#5A3E9E"><h3><small>1. PREPÁRATE</small>Lee «El tema en profundidad»</h3><p>Antes de la clase, dedica diez minutos a la página siguiente: allí está el contenido bíblico, teológico, litúrgico, patrístico y espiritual del día, para que enseñes con seguridad y lo vivas tú primero.</p></div>' +
       '<div class="bloque" style="--c:#2F8F6B"><h3><small>2. BUSCA TU GRADO</small>Una hoja por grado</h3><p>Cada hoja trae el objetivo, lo que el estudiante debe saber en las cinco dimensiones, un gráfico, la sesión en tres momentos (inicio, desarrollo y cierre) con tiempos, materiales, tips y evaluación.</p></div>' +
       '<div class="bloque" style="--c:#E08A2E"><h3><small>3. IMPRIME LA FICHA</small>El cuadernillo del estudiante</h3><p>Descarga las «Fichas del estudiante» del día. Para pegarla en el cuaderno, imprime con la opción «2 páginas por hoja»: queda a media hoja. Para el cuadernillo, imprime la portada una sola vez y añade una ficha cada día.</p></div>' +
       '<div class="bloque" style="--c:#A32A1E"><h3><small>4. VIVE EL ADVIENTO</small>Más que una clase</h3><p>Cierra siempre con la oración y el compromiso. Invita a las familias al encuentro de las 10:00 p. m. en divinadataoficial.com/encuentro: lo que se aprende en el aula se vive en casa.</p></div>' +
-      '<h2 class="sec" style="margin-top:4mm"><i></i>Índice de grados</h2><div class="indice">' + GRADOS.map(function(g, k){ return '<div><span>' + g + '</span><b>pág. ' + (k + 5) + '</b></div>'; }).join("") + '</div>';
+      '<h2 class="sec" style="margin-top:4mm"><i></i>Índice</h2><div class="indice"><div><span>En familia y en el grupo parroquial</span><b>pág. 5</b></div><div><span>El tema en profundidad</span><b>pág. 3</b></div>' + GRADOS.map(function(g, k){ return '<div><span>' + g + '</span><b>pág. ' + (k + 6) + '</b></div>'; }).join("") + '</div>';
     // tema en profundidad
     var D = G.docente;
     h = pagina("texto");
@@ -179,6 +185,23 @@ function armar(f, i, modo){
       '<div class="bloque" style="--c:#9A6420"><h3><small>PATRÍSTICO</small>' + esc(D.padres.t) + '</h3>' + D.padres.p.map(function(t){ return '<p>' + esc(t) + '</p>'; }).join("") + '</div>' +
       '<div class="bloque" style="--c:#A32A1E"><h3><small>ESPIRITUALIDAD DEL ADVIENTO</small>' + esc(D.vida.t) + '</h3>' + D.vida.p.map(function(t){ return '<p>' + esc(t) + '</p>'; }).join("") + '</div>' +
       '<div class="tips" style="margin-top:3mm"><b>ANTES DE LA CLASE</b><ul><li>Lee el Evangelio del día en tu Biblia y reza un momento con él.</li><li>Prepara la corona o una vela (puede ser LED) y los materiales de tu grado.</li><li>Imprime las fichas del estudiante: con «2 páginas por hoja» quedan a media hoja para pegar en el cuaderno.</li><li>Invita a las familias al encuentro de las 10:00 p. m. en divinadataoficial.com/encuentro.</li></ul></div>';
+    // en familia y en el grupo parroquial
+    var FA = G.familia, GR = G.grupo, RT = (window.RETOS || {})[x.f];
+    function ses(o, color, tit, sub, retoTxt){
+      return '<div class="bloque" style="--c:' + color + '"><h3><small>' + sub + '</small>' + tit + '</h3><p><b>Objetivo:</b> ' + esc(o.obj) + '</p>' +
+        '<div class="sesion" style="margin:2mm 0">' + o.pasos.map(function(q){ return '<div class="mom"><h3>' + esc(q.m) + '<span>' + q.min + ' min</span></h3><ol>' + q.p.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join("") + '</ol></div>'; }).join("") + '</div>' +
+        '<div class="tips"><b>TIP</b><ul><li>' + esc(o.tip) + '</li></ul></div>' +
+        (retoTxt ? '<div class="reto"><span class="casilla"></span><div><b>COMPROMISO DE HOY</b>' + esc(retoTxt) + '</div></div>' : '') + '</div>';
+    }
+    if (FA) {
+      h = pagina("texto");
+      h.innerHTML = '<h1>En familia</h1><p class="intro">Para padres de familia: una sesión sencilla para vivir el día en casa, con niños o adolescentes.</p>' +
+        ses(FA, "#9A6420", esc(FA.t), "SESIÓN EN FAMILIA · " + FA.pasos.reduce(function(a, q){ return a + q.min; }, 0) + " MINUTOS", RT ? RT.vida[3] : "") +
+        (RT ? '<div class="bloque" style="--c:#9A6420"><h3><small>REPÁRTANSE LOS PAPELES</small>Según cuántos son</h3>' + RT.fam.map(function(t, q){ return '<p><b>' + ["Si son dos", "Si son tres o cuatro", "Si son cinco o más"][q] + ':</b> ' + esc(t) + '</p>'; }).join("") + '</div>' : '');
+      h = pagina("texto");
+      h.innerHTML = '<h1>En el grupo parroquial</h1><p class="intro">Para jefes de grupo, catequistas y animadores de comunidades y movimientos.</p>' +
+        ses(GR, "#A32A1E", esc(GR.t), "REUNIÓN DE GRUPO · " + GR.pasos.reduce(function(a, q){ return a + q.min; }, 0) + " MINUTOS", RT ? RT.vida[4] : "");
+    }
     // hojas por grado
     G.grados.forEach(function(o, k){
       var h = pagina(""); h.parentNode.style.setProperty("--n", COLOR(k));
@@ -193,7 +216,8 @@ function armar(f, i, modo){
         '<div class="dos"><div><h2 class="sec"><i></i>La sesión</h2><div class="sesion">' +
           ['inicio','desarrollo','cierre'].map(function(m){ var M = S[m]; return '<div class="mom"><h3>' + DIA.mayus(m) + '<span>' + M.min + ' min</span></h3><ol>' + lista(M.pasos) + '</ol></div>'; }).join("") +
         '</div></div><div><h2 class="sec"><i></i>Gráfico</h2><div class="grafico">' + graf(o.graf, k, false) + '<p>' + esc(o.grafTxt || "") + '</p></div>' +
-          '<div class="tips" style="margin-top:3mm"><b>TIPS PARA EL DOCENTE</b><ul>' + lista(o.tips) + '</ul></div></div></div>';
+          '<div class="tips" style="margin-top:3mm"><b>TIPS PARA EL DOCENTE</b><ul>' + lista(o.tips) + '</ul></div>' +
+          (RT ? '<div class="reto"><span class="casilla"></span><div><b>RETO DE ADVIENTO DEL AULA</b>' + esc(RT.cole[k]) + '</div></div>' : '') + '</div></div>';
     });
   } else {
     // portada del cuadernillo (solo una hoja, para imprimir una vez)
@@ -203,6 +227,7 @@ function armar(f, i, modo){
       '<div class="parte"><img src="img/portada-adviento.jpg" alt=""></div>' +
       '<div class="campo"><b>Nombre:</b><span></span></div><div class="campo"><b>Grado y sección:</b><span></span></div><div class="campo"><b>Colegio:</b><span></span></div>' +
       '<p class="psub" style="margin-top:5mm">«Ven, Señor Jesús»</p>';
+    var RTF = (window.RETOS || {})[x.f];
     G.grados.forEach(function(o, k){
       var h = pagina("ficha" + (k < 5 ? " grande" : "")); h.parentNode.style.setProperty("--n", COLOR(k));
       var F = o.ficha;
@@ -222,9 +247,19 @@ function armar(f, i, modo){
           ? '<div class="hoy" style="grid-template-columns:1fr"><div class="txt"><b>HOY APRENDO</b><p>' + esc(F.hoy) + '</p></div></div>'
           : '<div class="hoy"><div class="txt"><b>HOY APRENDO</b><p>' + esc(F.hoy) + '</p></div><div class="grafico">' + graf(o.graf, k, k < 5) + '</div></div>') +
         acts +
-        '<div class="compromiso"><div class="c1"><b>MI COMPROMISO DE HOY</b><span>' + esc(F.comp) + '</span></div><div class="c2"><b>REZO CON JESÚS</b>' + esc(F.ora) + '</div></div>';
+        '<div class="compromiso"><div class="c1"><b>MI COMPROMISO DE HOY</b><span>' + esc(F.comp) + '</span>' + (RTF ? '<b style="margin-top:2mm">RETO DE ADVIENTO</b><span>' + esc(RTF.cole[k]) + '</span>' : '') + '</div><div class="c2"><b>REZO CON JESÚS</b>' + esc(F.ora) + '</div></div>';
     });
   }
+  // ajuste automático: ninguna hoja se desborda
+  [].forEach.call(document.querySelectorAll(".hoja"), function(h){
+    var sobra = h.scrollHeight - h.clientHeight;
+    if (sobra > 1) {
+      var dibs = h.querySelectorAll(".dib");
+      [].forEach.call(dibs, function(d){ var alto = d.getBoundingClientRect().height, menos = Math.min(alto - 75, sobra / dibs.length + 4); if (menos > 0) d.style.height = (alto - menos) + "px"; });
+      sobra = h.scrollHeight - h.clientHeight;
+    }
+    if (sobra > 1) { var z = h.clientHeight / h.scrollHeight; h.style.zoom = Math.max(.82, z - .005); }
+  });
   window.LISTO = true;
 }
 </script>

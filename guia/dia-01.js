@@ -179,3 +179,42 @@ window.GUIA = {
       ficha: { hoy: "San Bernardo enseña que Cristo vino en la carne, vendrá en la gloria y viene ahora, de manera oculta, a quien guarda su Palabra. En una cultura de distracción, el Adviento propone una vida vigilante: oración, silencio, discernimiento y servicio.", acts: [{ t: "Explica con tus palabras las tres venidas según san Bernardo.", tipo: "lineas", n: 3 }, { t: "¿Vivimos en una cultura de vigilancia o de distracción? Argumenta.", tipo: "lineas", n: 4 }, { t: "Mi propósito para un Adviento despierto:", tipo: "lineas", n: 2 }], comp: "Hago 15 minutos de silencio sin pantallas cada día del Adviento.", ora: "Ven, Señor, a mi vida: que te reconozca en tu venida de cada día." } }
   ]
 };
+
+window.GUIA.familia = {
+  t: "Encendemos juntos la primera vela",
+  obj: "Iniciar el Adviento en familia y descubrir que esperamos a Jesús con el corazón despierto.",
+  pasos: [
+    { m: "Preparamos", min: 5, p: ["Apaguen las luces y reúnanse alrededor de la corona o de una vela.", "Que el más pequeño encienda la vela con ayuda de un adulto mientras todos dicen: «Ven, Señor Jesús»."] },
+    { m: "Escuchamos", min: 8, p: ["Lean Mc 13,33-37. Pregunten: ¿qué le pidió el dueño al portero?", "Por turno, cada uno cuenta qué lo «duerme» y qué lo despierta para Dios."] },
+    { m: "Vivimos", min: 7, p: ["Elijan juntos una tarea familiar para esta semana: rezar cada noche, visitar a un familiar o ayudar a un vecino.", "Escríbanla en un papel y pónganla junto a la corona."] },
+    { m: "Rezamos", min: 5, p: ["Recen el Padrenuestro tomados de la mano.", "Terminen con la bendición: «El Señor nos bendiga y nos guarde. Amén»."] }
+  ],
+  tip: "Con niños pequeños, hagan todo más breve y con gestos; a los adolescentes denles el papel de leer el Evangelio y guiar la oración."
+};
+
+window.GUIA.grupo = {
+  t: "El grupo que vela: comenzar el Adviento en comunidad",
+  obj: "Iniciar el Adviento como grupo, profundizar en la vigilancia cristiana y asumir un compromiso común.",
+  pasos: [
+    { m: "Acogida y oración", min: 10, p: ["Bendigan y enciendan la corona del grupo con el rito del domingo (página de la oración).", "Canto de Adviento y un minuto de silencio."] },
+    { m: "Palabra", min: 15, p: ["Lectura de Mc 13,33-37 y eco: cada uno repite en voz alta una palabra o frase que le tocó.", "Breve explicación: las venidas de Cristo y la «venida intermedia» de san Bernardo."] },
+    { m: "Diálogo", min: 20, p: ["En grupos pequeños: ¿qué nos adormece como grupo?, ¿qué tarea nos confía el Señor en la parroquia?", "Puesta en común con una frase por grupo."] },
+    { m: "Compromiso y envío", min: 15, p: ["Definan un servicio comunitario para el Adviento: visitas a enfermos, colecta navideña o jornada de confesiones.", "Oración final de envío y «Ven, Señor Jesús»."] }
+  ],
+  tip: "Asigne responsables y fechas al compromiso del grupo y agende su revisión en la próxima reunión."
+};
+
+window.GUIA.profundiza = {
+  mapa: [["Biblia", "«¡Velen!» (Mc 13)"], ["Teología", "Vino, viene, vendrá"], ["Liturgia", "Empieza el año"], ["Padres", "Tres venidas"], ["Vida", "Un corazón despierto"]],
+  cartas: {
+    b: { t: "La Palabra: el portero que vela", pts: ["El dueño se va de viaje y confía a cada servidor su tarea (Mc 13,34).", "Cuatro veces resuena «velen». Las cuatro vigilias: atardecer, medianoche, canto del gallo y amanecer.", "Isaías suplica: «Ojalá rasgaras el cielo y bajaras» (Is 63,19).", "Pablo: no nos falta ningún don mientras esperamos al Señor (1Cor 1,7)."], dato: "Marcos 13 es llamado el «pequeño apocalipsis»: no busca asustar, sino despertar." },
+    t: { t: "La fe: Cristo vino, viene y vendrá", pts: ["Primera venida: en la humildad de Belén.", "Venida de cada día: en la Palabra, los sacramentos, la comunidad y el pobre.", "Venida gloriosa: al final de la historia.", "La esperanza es virtud teologal: confiamos en las promesas de Cristo apoyados en la gracia, no en nuestras fuerzas (Catecismo 1817)."], dato: "Catecismo 524: al celebrar cada año el Adviento, la Iglesia actualiza la espera del Mesías." },
+    l: { t: "La liturgia: un año nuevo", pts: ["Hoy comienza el año litúrgico; los domingos leemos el ciclo B (san Marcos).", "Morado: espera y conversión. El tercer domingo puede usarse el rosa.", "Los domingos de Adviento no se canta el Gloria: resonará en Navidad.", "Dos etapas: hasta el 16 de diciembre, la venida final; del 17 al 24, la Navidad."], dato: "La corona nació en el norte de Europa y hoy se bendice en toda la Iglesia." },
+    p: { t: "Los Padres: tres venidas", pts: ["San Cirilo de Jerusalén (siglo IV): Cristo vino en humildad y vendrá en gloria.", "San Bernardo (siglo XII): hay una venida intermedia, oculta, en el espíritu y el poder, a quien guarda su Palabra."], cita: { t: "La venida intermedia es como un camino por el que se va de la primera a la última.", a: "San Bernardo, Sermón 5 de Adviento" } },
+    e: { t: "La vida: un corazón despierto", pts: ["Velar no es vivir con miedo: es atención amorosa.", "Lo que nos adormece: la rutina, la dispersión y vivir sin rezar.", "Lo que mantiene la lámpara encendida: un momento fijo de oración, la Palabra diaria y la caridad concreta."], dato: "Pregúntate hoy: ¿qué me «duerme» por dentro?" }
+  },
+  glosario: [["Adviento", "Del latín adventus: llegada, venida."], ["Parusía", "La venida gloriosa de Cristo al final de la historia."], ["Escatología", "Reflexión sobre las realidades últimas: muerte, juicio, vida eterna y venida de Cristo."], ["Vigilia", "Cada una de las cuatro partes en que se dividía la noche."], ["Maranatha", "Expresión aramea: «Ven, Señor» (1Cor 16,22; Ap 22,20)."]],
+  lectio: [["Lectura", "Lee Mc 13,33-37 despacio, dos veces. Subraya la palabra que más se repite."], ["Meditación", "¿En qué «vigilia» de tu vida estás: atardecer, medianoche, canto del gallo o amanecer?"], ["Oración", "Habla con el Señor sobre la tarea que te ha confiado en tu casa, tu trabajo o tu comunidad."], ["Contemplación y acción", "Quédate un minuto en silencio y elige un gesto para mantener encendida tu lámpara."]],
+  conversar: ["¿Qué nos «duerme» como familia, pareja o comunidad?", "¿Dónde hemos visto este año al Señor que viene cada día?", "¿Qué gesto concreto vamos a vivir juntos esta semana?"],
+  graf: "venidas"
+};
