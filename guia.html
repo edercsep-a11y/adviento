@@ -23,9 +23,10 @@ html,body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--
 .reto .casilla{flex:none;width:4mm;height:4mm;border:.7pt solid #2F6B4F;border-radius:.8mm;background:#fff;margin-top:.5mm}
 .pie{position:absolute;left:0;right:0;bottom:10mm;display:flex;justify-content:space-between;align-items:center;padding:0 15mm;font-size:7.6pt;color:var(--tinta-2)}
 .pie img{height:6mm}
+.esquina{position:absolute;top:2.8mm;right:14mm;height:8.2mm;width:auto;padding:0 2.4mm;background:var(--papel);z-index:2}
 .hoja{position:absolute;left:14mm;right:14mm;top:13mm;bottom:19mm}
 /* cabecera de grado */
-.gcab{display:grid;grid-template-columns:auto 1fr auto;gap:5mm;align-items:center;background:var(--n);color:#fff;border-radius:3mm;padding:3mm 5mm;margin-bottom:3.5mm}
+.gcab{display:grid;grid-template-columns:1fr auto;gap:5mm;align-items:center;background:var(--n);color:#fff;border-radius:3mm;padding:3mm 5mm;margin-bottom:3.5mm}
 .gcab .logo{background:#fff;border-radius:2mm;padding:1.2mm 2mm;display:flex}
 .gcab .logo img{height:13mm;width:auto}
 .gcab small{display:block;font-size:8pt;letter-spacing:.06em;opacity:.85}
@@ -148,7 +149,7 @@ function armar(f, i, modo){
   function pagina(clase){
     var pg = document.createElement("section"); pg.className = "pagina " + (clase || "");
     nPag++;
-    pg.innerHTML = '<img class="agua" src="img/sello-oscuro.png" alt=""><div class="marco"></div>' + (false ? '' : '<div class="pie"><span>divinadataoficial.com · Adviento 2026 · ' + (modo === "docente" ? "Guía del docente" : "Mi cuadernillo de Adviento") + ' · Día ' + x.n + '</span><img src="img/logo-oscuro.png" alt="Divina Data"></div>') + '<main class="hoja"></main>';
+    pg.innerHTML = '<img class="agua" src="img/sello-oscuro.png" alt=""><div class="marco"></div>' + (/portada|cuad/.test(clase || "") ? '' : '<img class="esquina" src="img/logo-oscuro.png" alt="Divina Data">') + '<div class="pie"><span>divinadataoficial.com · Adviento 2026 · ' + (modo === "docente" ? "Guía del docente" : "Mi cuadernillo de Adviento") + ' · Día ' + x.n + '</span></div>' + '<main class="hoja"></main>';
     document.getElementById("paginas").appendChild(pg);
     return pg.querySelector(".hoja");
   }
@@ -206,7 +207,7 @@ function armar(f, i, modo){
     G.grados.forEach(function(o, k){
       var h = pagina(""); h.parentNode.style.setProperty("--n", COLOR(k));
       var S = o.sesion;
-      h.innerHTML = '<header class="gcab"><span class="logo"><img src="img/momento-aprender.png" alt=""></span><div><small>GUÍA DEL DOCENTE · DÍA ' + x.n + ' DE 26</small><h1>' + GRADOS[k] + '</h1></div><div class="der"><b>' + esc(x.titulo) + '</b>' + esc(DIA.mayus(x.fecha)) + '<br>' + esc(x.evangelio.cita) + '</div></header>' +
+      h.innerHTML = '<header class="gcab"><div><small>GUÍA DEL DOCENTE · DÍA ' + x.n + ' DE 26</small><h1>' + GRADOS[k] + '</h1></div><div class="der"><b>' + esc(x.titulo) + '</b>' + esc(DIA.mayus(x.fecha)) + '<br>' + esc(x.evangelio.cita) + '</div></header>' +
         '<p class="tema"><span>OBJETIVO DE APRENDIZAJE</span>' + esc(o.obj) + '</p>' +
         '<div class="fila3"><div class="dato"><b>MATERIALES</b>' + esc(o.mat.join(", ")) + '</div><div class="dato"><b>DURACIÓN</b>' + (S.inicio.min + S.desarrollo.min + S.cierre.min) + ' minutos</div><div class="dato"><b>EVALUACIÓN</b>' + esc(o.eval) + '</div></div>' +
         '<h2 class="sec"><i></i>Lo que aprenderán hoy</h2>' +
@@ -241,7 +242,7 @@ function armar(f, i, modo){
         else if (a.tipo === "grafico") cuerpo = '<div class="grafico" style="box-shadow:none;padding:0">' + graf(a.graf, k, true) + '</div>';
         return '<div class="act"><h3><i>' + (j + 1) + '</i><span>' + esc(a.t) + '</span></h3>' + cuerpo + '</div>';
       }).join("");
-      h.innerHTML = '<header class="fcab"><div><small>MI CUADERNILLO DE ADVIENTO · DÍA ' + x.n + ' · ' + GRADOS[k].toUpperCase() + '</small><h1>' + esc(x.titulo) + '</h1></div><div class="der"><img src="img/momento-aprender.png" alt=""><b>' + esc(DIA.mayus(x.fecha)) + '</b></div></header>' +
+      h.innerHTML = '<header class="fcab"><div><small>MI CUADERNILLO DE ADVIENTO · DÍA ' + x.n + ' · ' + GRADOS[k].toUpperCase() + '</small><h1>' + esc(x.titulo) + '</h1></div><div class="der"><b>' + esc(DIA.mayus(x.fecha)) + '</b></div></header>' +
         '<div class="nombre"><span>Nombre:</span><span>Fecha:</span></div>' +
         (F.acts.some(function(a){ return a.tipo === "grafico"; })
           ? '<div class="hoy" style="grid-template-columns:1fr"><div class="txt"><b>HOY APRENDO</b><p>' + esc(F.hoy) + '</p></div></div>'

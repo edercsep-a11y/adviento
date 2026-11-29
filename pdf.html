@@ -18,6 +18,7 @@ html,body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--
 .marco{position:absolute;inset:7mm;border:.5pt solid rgba(154,100,32,.45);border-radius:3mm;z-index:0}
 .pie{position:absolute;left:0;right:0;bottom:11mm;display:flex;justify-content:space-between;align-items:center;padding:0 16mm;font-size:8pt;color:var(--tinta-2);z-index:1}
 .pie img{height:7mm;width:auto}
+.esquina{position:absolute;top:2.8mm;right:15mm;height:8.4mm;width:auto;padding:0 2.4mm;background:var(--papel);z-index:2}
 .hoja{position:absolute;z-index:1;left:16mm;right:16mm;top:15mm;bottom:21mm}
 .pagina + .pagina .hoja{top:14mm}
 .pagina + .pagina .cuerpo > :nth-child(-n+2){border-top:0;padding-top:0}
@@ -237,7 +238,7 @@ h1{font-family:var(--display);font-weight:600;font-size:34pt;line-height:1;margi
 .pf-llevar small{display:block;font-size:7.8pt;letter-spacing:.1em;font-weight:700;color:var(--oro-claro)}
 .pf-llevar p{margin:1mm 0 0;font-family:var(--display);font-size:19pt;line-height:1.1;font-weight:600}
 .pf-llevar span{display:block;margin-top:1.6mm;font-size:9pt;color:rgba(255,255,255,.8)}
-.pf-llevar img{width:38mm;height:auto;background:#fff;border-radius:2mm;padding:1.6mm}
+.pf-llevar img{width:22mm;height:auto;justify-self:center;opacity:.95}
 /* momento de aprender */
 .ma-cab{grid-column:1/-1;break-inside:avoid;border-top:.6pt solid var(--linea);padding:4mm 0 2mm;display:grid;grid-template-columns:52mm 1fr;gap:6mm;align-items:center}
 .ma-cab img{width:52mm;height:auto}
@@ -298,7 +299,8 @@ function render(){
   function pagina(n){
     var pg = document.createElement("section"); pg.className = "pagina";
     pg.innerHTML = '<img class="agua" src="img/sello-oscuro.png" alt=""><div class="marco"></div>' +
-      '<div class="pie"><span>divinadataoficial.com, Adviento 2026. Página ' + n + '</span><img src="img/logo-oscuro.png" alt="Divina Data"></div><main class="hoja"></main>';
+      (n > 1 ? '<img class="esquina" src="img/logo-oscuro.png" alt="Divina Data">' : '') +
+      '<div class="pie"><span>divinadataoficial.com, Adviento 2026. Página ' + n + '</span></div><main class="hoja"></main>';
     document.getElementById("paginas").appendChild(pg);
     return pg.querySelector(".hoja");
   }
@@ -348,7 +350,7 @@ function render(){
         (c.cita ? '<blockquote class="pf-cita">«' + esc(c.cita.t) + '»<cite>' + esc(c.cita.a) + '</cite></blockquote>' : '') +
         (c.dato ? '<p class="pf-dato"><b>Sabías que</b> ' + esc(c.dato) + '</p>' : '') + '</div>'; };
     var MA = '<img src="img/momento-aprender.png" alt="Momento de aprender">';
-    var tit = function(t, nota){ return '<div class="pf-tit"><h3>' + t + '</h3>' + (nota ? '<p>' + nota + '</p>' : '') + MA + '</div>'; };
+    var tit = function(t, nota){ return '<div class="pf-tit"><h3>' + t + '</h3>' + (nota ? '<p>' + nota + '</p>' : '') + '</div>'; };
     var ren = function(k){ var o = ""; for (var q = 0; q < k; q++) o += '<i class="renglon"></i>'; return o; };
     var estacion = function(k, q){ var c = PF.cartas[k], d = DIM[k];
       return '<section class="pf-est" style="--c:' + d[1] + '"><div class="pf-lado"><b>' + (q + 1) + '</b><small>ESTACIÓN</small></div>' +
@@ -378,7 +380,7 @@ function render(){
           return '<tr><td class="area" style="--c:' + col + '">' + esc(c[0]) + '</td>' + c[1].map(function(t){ return '<td><div><i class="casilla"></i><span>' + esc(t) + '</span></div></td>'; }).join("") + '</tr>'; }).join("") + '</table></section>' : '') +
       (PF.semana ? '<section class="pf-bloque">' + tit("Mi plan para esta semana", "Un pequeño gesto cada día") + '<div class="pf-sem" style="--n:' + PF.semana.length + '">' + PF.semana.map(function(d){ return '<div><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span><i class="casilla"></i></div>'; }).join("") + '</div></section>' : '') +
       '<section class="pf-bloque">' + tit("Para conversar en pareja, en familia o en grupo") + '<div class="pf-conv">' + PF.conversar.map(function(c){ return '<p>' + esc(c) + '</p>'; }).join("") + '</div></section>' +
-      (PF.llevar ? '<section class="pf-llevar"><div><small>LLÉVATE ESTA IDEA</small><p>' + esc(PF.llevar.t) + '</p><span>' + esc(PF.llevar.p) + '</span></div>' + MA + '</section>' : '');
+      (PF.llevar ? '<section class="pf-llevar"><div><small>LLÉVATE ESTA IDEA</small><p>' + esc(PF.llevar.t) + '</p><span>' + esc(PF.llevar.p) + '</span></div><img src="img/sello-blanco.png" alt="Divina Data"></section>' : '');
   }
   var tmp = document.createElement("div");
   tmp.innerHTML = DIA.resumen(x) + (PF ? profundiza : aprender) + retos + '<section class="notas"><h3>Lo que Dios me dijo hoy</h3><i></i><i></i><i></i></section>' +

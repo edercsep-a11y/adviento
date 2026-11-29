@@ -301,6 +301,10 @@ footer{background:var(--papel);color:var(--tinta-suave);padding:0 clamp(18px,5vw
 .desc-dias button:hover{border-color:var(--violeta)}
 .desc-dias button[aria-pressed="true"]{background:var(--noche);border-color:var(--noche);color:var(--cera)}
 .desc-dias button.es-hoy:not([aria-pressed="true"]){border-color:var(--llama);box-shadow:inset 0 0 0 1.5px var(--llama)}
+.desc-dias button.cerrado{cursor:not-allowed;background:transparent;border-style:dashed;color:rgba(30,24,56,.42)}
+.desc-dias button.cerrado:hover{border-color:rgba(30,24,56,.18)}
+.desc-dias button small{display:inline-flex;align-items:center;gap:3px}
+.desc-espera{margin:0;padding:22px 24px;border-radius:18px;background:#FBF8F1;border:1px solid rgba(30,24,56,.1);font-size:18px}
 .desc-titulo{margin:0 0 18px;font-family:var(--display);font-weight:600;font-size:clamp(28px,3vw,38px);line-height:1.1}
 .desc-titulo small{display:block;margin-bottom:6px;font-family:var(--sans);font-size:15px;font-weight:700;color:var(--violeta)}
 .desc-pdfs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -447,7 +451,7 @@ footer{background:var(--papel);color:var(--tinta-suave);padding:0 clamp(18px,5vw
     <div class="desc-caja">
       <div class="desc-cabeza">
         <h2 id="descTit">Materiales para descargar</h2>
-        <p>Cada día tiene tres PDF listos para imprimir o compartir: la oración para jóvenes y adultos, la guía para quien acompaña y las fichas para los estudiantes. Puedes descargarlos con anticipación para preparar tus sesiones.</p>
+        <p>Cada día tiene tres PDF listos para imprimir o compartir: la oración para jóvenes y adultos, la guía para quien acompaña y las fichas para los estudiantes. Los materiales de cada día se abren en su fecha, junto con la ruta de oración.</p>
       </div>
       <p class="desc-elige" id="descElige">Elige el día:</p>
       <ul class="desc-dias" id="descDias" aria-labelledby="descElige"></ul>
@@ -476,10 +480,10 @@ footer{background:var(--papel);color:var(--tinta-suave);padding:0 clamp(18px,5vw
   </div>
 </footer>
 
-<script src="dias.js?v=20261129a"></script>
-<script src="encendido.js?v=20261129a"></script>
-<script src="guia/disponibles.js?v=20261129g"></script>
-<script src="ruta.js?v=20261129a"></script>
+<script src="dias.js?v=20261129h"></script>
+<script src="encendido.js?v=20261129h"></script>
+<script src="guia/disponibles.js?v=20261129h"></script>
+<script src="ruta.js?v=20261129h"></script>
 <script>
 (function(){
   "use strict";
@@ -855,9 +859,12 @@ footer{background:var(--papel);color:var(--tinta-suave);padding:0 clamp(18px,5vw
     var lista = $("#descDias"), caja = $("#descDia");
     if (!lista || !caja) return;
     var sel = idxHoy >= 0 ? idxHoy : (DESPUES ? N - 1 : 0);
+    var CANDADO = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
     lista.innerHTML = D.map(function(d, i){
-      return '<li><button type="button" data-i="' + i + '" aria-pressed="' + (i === sel) + '"' + (i === idxHoy ? ' class="es-hoy"' : '') + ' aria-label="Día ' + (i + 1) + ', ' + fechaLarga(d.f) + '">' + (i + 1) + '<small>' + fechaCorta(d.f) + '</small></button></li>';
+      var ok = abierto(d);
+      return '<li><button type="button" data-i="' + i + '" aria-pressed="' + (i === sel && ok) + '"' + (ok ? '' : ' disabled') + ' class="' + (i === idxHoy ? 'es-hoy' : '') + (ok ? '' : ' cerrado') + '" aria-label="Día ' + (i + 1) + ', ' + fechaLarga(d.f) + (ok ? '' : ': se abre ese día') + '">' + (i + 1) + '<small>' + (ok ? fechaCorta(d.f) : CANDADO + fechaCorta(d.f)) + '</small></button></li>';
     }).join("");
+    if (ANTES) { caja.innerHTML = '<p class="desc-espera">Los materiales del Día 1 se abren el domingo 29 de noviembre. Cada día siguiente se abre en su fecha.</p>'; return; }
     function pinta(i){
       var d = D[i];
       caja.innerHTML = '<h3 class="desc-titulo"><small>Día ' + (i + 1) + ', ' + fechaLarga(d.f) + (i === idxHoy ? ' · hoy' : '') + '</small>' + d.titulo + '</h3>' +
@@ -868,7 +875,7 @@ footer{background:var(--papel);color:var(--tinta-suave);padding:0 clamp(18px,5vw
         }).join("") + '</div>';
     }
     lista.addEventListener("click", function(e){
-      var b = e.target.closest("button"); if (!b) return;
+      var b = e.target.closest("button"); if (!b || b.disabled) return;
       [].forEach.call(lista.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       pinta(+b.dataset.i);
     });

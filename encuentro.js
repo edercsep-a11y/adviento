@@ -171,12 +171,12 @@
     var i = iHoy >= 0 && !vividos[D[iHoy].f] ? iHoy : (sig >= 0 ? sig : (iHoy >= 0 ? iHoy : (HOY < A.inicio ? 0 : D.length - 1))), d = D[i];
     var que = d.f === HOY ? "Esta noche, a las 10:00 p. m." : (HOY < A.inicio ? "Empezamos el domingo 29 de noviembre" : (n ? "Continúa tu camino" : "Empieza tu camino"));
     var puede = abierto(d);
-    $("#destacado").innerHTML = '<p class="rubrica">' + que + '</p><h2>Día ' + (i + 1) + ': ' + esc(d.titulo) + '</h2><p class="cel">' + esc(DIA.mayus(DIA.fechaLarga(d.f))) + ', ' + esc(d.cel) + '</p>' +
+    $("#destacado").innerHTML = '<div class="en-info"><p class="rubrica">' + que + '</p><h2>Día ' + (i + 1) + ': ' + esc(d.titulo) + '</h2><p class="cel">' + esc(DIA.mayus(DIA.fechaLarga(d.f))) + ', ' + esc(d.cel) + '</p>' +
       '<div class="acciones">' + (puede ? '<button class="btn vela" type="button" id="bEmpezar">' + (n && d.f !== HOY ? 'Continuar en el día ' + (i + 1) : 'Empezar el encuentro') + '</button>' : '<span class="btn linea" aria-disabled="true">Se abre a las 12:00 a. m.</span>') +
       (puede ? '<a class="btn linea" href="' + invitaWa(DIA.datos(i)) + '" target="_blank" rel="noopener">Compartir</a>' : '') +
       '<a class="btn linea" href="' + esc(A.grupo) + '" target="_blank" rel="noopener">Grupo de WhatsApp</a></div>' +
-      (puede ? materiales(i) : '') +
-      '<p class="nota-juntos">' + esc((window.ENCENDIDO || {}).juntos || "") + '</p>';
+      '<p class="nota-juntos">' + esc((window.ENCENDIDO || {}).juntos || "") + '</p></div>' +
+      (puede ? materiales(i) : '');
     var be = $("#bEmpezar"); if (be) be.addEventListener("click", function(){ abrirDia(i, 0); });
   }
   /* materiales del día para descargar */
