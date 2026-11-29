@@ -46,7 +46,7 @@ window.GUIA = {
         desarrollo: { min: 20, pasos: ["Dramaticen: un niño es Jesús y reparte los panes a todos.", "Expliquen que hay niños que no tienen comida.", "Trabajen la ficha."] },
         cierre: { min: 10, pasos: ["Recen por los niños que tienen hambre.", "Canción de gratitud."] } },
       tips: ["La dramatización con muchos panes de papel es muy visual.", "Hable del hambre con delicadeza.", "Invite a traer un alimento para donar."],
-      ficha: { hoy: "La gente estaba con Jesús y tenía hambre. Jesús sintió pena por ellos. Tomó siete panes, dio gracias y les dio de comer a todos. ¡Y sobró!", acts: [{ t: "Cuenta y pinta los siete panes.", tipo: "nada" }, { t: "Marca lo que puedes compartir.", tipo: "marcar", items: ["Mi galleta", "Mis juguetes", "Mis colores", "Una sonrisa"] }, { t: "Dibuja a Jesús repartiendo el pan.", tipo: "dibujo", alto: 48 }], comp: "Traigo un alimento para los que no tienen.", ora: "Jesús, que todos tengan pan." } },
+      ficha: { hoy: "La gente estaba con Jesús y tenía hambre. Jesús sintió pena por ellos. Tomó siete panes, dio gracias y les dio de comer a todos. ¡Y sobró!", acts: [{ t: "Pinta el camino del pan hasta todos.", tipo: "nada" }, { t: "Marca lo que puedes compartir.", tipo: "marcar", items: ["Mi galleta", "Mis juguetes", "Mis colores", "Una sonrisa"] }, { t: "Dibuja a Jesús repartiendo el pan.", tipo: "dibujo", alto: 48 }], comp: "Traigo un alimento para los que no tienen.", ora: "Jesús, que todos tengan pan." } },
 
     { obj: "Comprender que Jesús multiplica lo poco que compartimos.",
       mat: ["Biblia infantil", "canasta", "tarjetas", "ficha"],

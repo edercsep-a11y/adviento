@@ -46,7 +46,7 @@ window.GUIA = {
         desarrollo: { min: 20, pasos: ["Expliquen: círculo, ramas verdes, cuatro velas.", "Cuente la historia de los dos ciegos.", "Trabajen la ficha."] },
         cierre: { min: 10, pasos: ["Den gracias por sus ojos.", "Oración: «Jesús, tú eres mi luz»."] } },
       tips: ["Deje que toquen las ramas de la corona.", "Cuente las velas con los dedos.", "Agradezcan cosas que ven cada día."],
-      ficha: { hoy: "Dos ciegos siguieron a Jesús gritando: «¡Ten compasión de nosotros!». Jesús les tocó los ojos y pudieron ver. Jesús es la luz. En la corona de Adviento encendemos velas para esperarlo.", acts: [{ t: "Pinta la corona de Adviento.", tipo: "nada" }, { t: "Marca lo que tiene la corona.", tipo: "marcar", items: ["Ramas verdes", "Cuatro velas", "Un círculo", "Una pelota"] }, { t: "Dibuja tu vela encendida.", tipo: "dibujo", alto: 48 }], comp: "Ayudo a encender la corona en casa.", ora: "Jesús, tú eres mi luz." } },
+      ficha: { hoy: "Dos ciegos siguieron a Jesús gritando: «¡Ten compasión de nosotros!». Jesús les tocó los ojos y pudieron ver. Jesús es la luz. En la corona de Adviento encendemos velas para esperarlo.", acts: [{ t: "Pinta el camino de los ciegos hasta la luz.", tipo: "nada" }, { t: "Marca lo que tiene la corona.", tipo: "marcar", items: ["Ramas verdes", "Cuatro velas", "Un círculo", "Una pelota"] }, { t: "Dibuja tu vela encendida.", tipo: "dibujo", alto: 48 }], comp: "Ayudo a encender la corona en casa.", ora: "Jesús, tú eres mi luz." } },
 
     { obj: "Comprender que Jesús escucha a quienes le piden con fe e insistencia.",
       mat: ["Biblia infantil", "venda", "tarjetas", "ficha"],

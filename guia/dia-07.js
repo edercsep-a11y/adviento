@@ -35,7 +35,7 @@ window.GUIA = {
         desarrollo: { min: 20, pasos: ["Cuente que Jesús vio a la gente como ovejas sin pastor.", "En parejas, los niños hacen una tarea juntos: ordenar, repartir.", "Pinten la ficha."] },
         cierre: { min: 10, pasos: ["Canten «El Buen Pastor».", "Oración: «Jesús, quiero ayudarte»."] } },
       tips: ["Trabajar en parejas refuerza el «de dos en dos».", "Use ovejitas como premio simbólico.", "Felicite cada ayuda."],
-      ficha: { hoy: "Jesús vio a mucha gente cansada y triste, como ovejitas sin pastor. Sintió mucha pena y llamó a sus amigos para ayudar. ¡Yo también puedo ayudar a Jesús!", acts: [{ t: "Pinta las ovejitas y a Jesús.", tipo: "nada" }, { t: "Dibújate ayudando a alguien.", tipo: "dibujo", alto: 70 }], comp: "Ayudo a ordenar mis juguetes con un hermano.", ora: "Jesús, quiero ayudarte." } },
+      ficha: { hoy: "Jesús vio a mucha gente cansada y triste, como ovejitas sin pastor. Sintió mucha pena y llamó a sus amigos para ayudar. ¡Yo también puedo ayudar a Jesús!", acts: [{ t: "Pinta el corazón de Jesús y a sus amigos.", tipo: "nada" }, { t: "Dibújate ayudando a alguien.", tipo: "dibujo", alto: 70 }], comp: "Ayudo a ordenar mis juguetes con un hermano.", ora: "Jesús, quiero ayudarte." } },
 
     { obj: "Reconocer que Jesús nos envía a ayudar a otros.",
       mat: ["espigas de trigo o dibujos", "canasta", "ficha"],
@@ -46,7 +46,7 @@ window.GUIA = {
         desarrollo: { min: 20, pasos: ["Juego: recoger «espigas» de papel en parejas y ponerlas en la canasta.", "Expliquen que Jesús necesita ayudantes.", "Trabajen la ficha."] },
         cierre: { min: 10, pasos: ["Cada uno dice: «Jesús, yo te ayudo».", "Oración final."] } },
       tips: ["El juego de recolección es muy dinámico.", "Relacione el trigo con las personas.", "Envíe una tarea de ayuda para casa."],
-      ficha: { hoy: "Jesús dijo: «Hay mucho trigo para recoger y pocos trabajadores». Llamó a sus amigos y los envió a ayudar a la gente. ¡Yo también soy ayudante de Jesús!", acts: [{ t: "Pinta el trigo y la canasta.", tipo: "nada" }, { t: "Marca cómo puedes ayudar.", tipo: "marcar", items: ["Ordenar mi cuarto", "Compartir mis juguetes", "Consolar a un amigo", "Rezar por los demás"] }, { t: "Dibuja a dos amigos ayudando.", tipo: "dibujo", alto: 48 }], comp: "Ayudo a alguien de mi familia hoy.", ora: "Jesús, envíame a ayudar." } },
+      ficha: { hoy: "Jesús dijo: «Hay mucho trigo para recoger y pocos trabajadores». Llamó a sus amigos y los envió a ayudar a la gente. ¡Yo también soy ayudante de Jesús!", acts: [{ t: "Pinta a Jesús que envía a sus amigos.", tipo: "nada" }, { t: "Marca cómo puedes ayudar.", tipo: "marcar", items: ["Ordenar mi cuarto", "Compartir mis juguetes", "Consolar a un amigo", "Rezar por los demás"] }, { t: "Dibuja a dos amigos ayudando.", tipo: "dibujo", alto: 48 }], comp: "Ayudo a alguien de mi familia hoy.", ora: "Jesús, envíame a ayudar." } },
 
     { obj: "Comprender que Jesús siente compasión y nos envía a hacer el bien.",
       mat: ["Biblia infantil", "dibujos de ovejas", "ficha"],

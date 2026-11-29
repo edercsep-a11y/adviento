@@ -35,7 +35,7 @@ window.GUIA = {
         desarrollo: { min: 20, pasos: ["Cuente que Jesús se puso muy feliz por los niños.", "Cada niño dice «Gracias, Jesús, por…».", "Pinten la ficha."] },
         cierre: { min: 10, pasos: ["Canten una canción sencilla de Adviento.", "Oración: «Jesús, te quiero»."] } },
       tips: ["Use un tono cálido y frases muy cortas.", "Acepte cualquier oración espontánea como valiosa.", "Envíe la ficha a casa para rezar con la familia."],
-      ficha: { hoy: "Jesús se puso muy feliz porque los niños lo conocen. ¡Jesús me quiere y me escucha!", acts: [{ t: "Pinta la plantita que nace del tronco.", tipo: "nada" }, { t: "Dibuja tu carita feliz hablando con Jesús.", tipo: "dibujo", alto: 70 }], comp: "Hoy le digo a Jesús: «Gracias por mi familia».", ora: "Jesús, te quiero." } },
+      ficha: { hoy: "Jesús se puso muy feliz porque los niños lo conocen. ¡Jesús me quiere y me escucha!", acts: [{ t: "Pinta el dibujo: del tronco de Jesé nace Jesús.", tipo: "nada" }, { t: "Dibuja tu carita feliz hablando con Jesús.", tipo: "dibujo", alto: 70 }], comp: "Hoy le digo a Jesús: «Gracias por mi familia».", ora: "Jesús, te quiero." } },
 
     { obj: "Reconocer que podemos hablar con Dios de manera sencilla.",
       mat: ["maceta con tierra y semillas", "ficha", "crayolas"],
@@ -46,7 +46,7 @@ window.GUIA = {
         desarrollo: { min: 20, pasos: ["Explique que Jesús es como un brote nuevo que nos trae vida.", "Cada niño dice una palabra a Jesús.", "Trabajen la ficha."] },
         cierre: { min: 10, pasos: ["Rieguen la maceta: la cuidaremos todo el Adviento.", "Oración con las manos juntas."] } },
       tips: ["La maceta se puede regar cada día de Adviento.", "Relacione el crecer de la planta con crecer en amor.", "Pida a las familias fotografiar la planta en casa."],
-      ficha: { hoy: "Isaías dijo que de un tronco viejo nacería una ramita nueva. ¡Esa ramita es Jesús! Él se muestra a los niños que lo buscan con amor.", acts: [{ t: "Pinta la ramita nueva de color verde.", tipo: "nada" }, { t: "Marca lo que le dices a Jesús.", tipo: "marcar", items: ["Gracias, Jesús", "Te quiero, Jesús", "Ven, Jesús"] }, { t: "Dibuja tu plantita.", tipo: "dibujo", alto: 48 }], comp: "Cuido una plantita o una flor en casa.", ora: "Jesús, quiero crecer en tu amor." } },
+      ficha: { hoy: "Isaías dijo que de un tronco viejo nacería una ramita nueva. ¡Esa ramita es Jesús! Él se muestra a los niños que lo buscan con amor.", acts: [{ t: "Pinta el camino desde el tronco de Jesé hasta ti.", tipo: "nada" }, { t: "Marca lo que le dices a Jesús.", tipo: "marcar", items: ["Gracias, Jesús", "Te quiero, Jesús", "Ven, Jesús"] }, { t: "Dibuja tu plantita.", tipo: "dibujo", alto: 48 }], comp: "Cuido una plantita o una flor en casa.", ora: "Jesús, quiero crecer en tu amor." } },
 
     { obj: "Comprender que Dios se muestra a quienes tienen un corazón sencillo.",
       mat: ["imagen de un niño orando", "papelógrafo", "ficha"],
