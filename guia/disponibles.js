@@ -1,2 +1,2 @@
 /* Días que ya tienen Guía del docente y Fichas del estudiante en pdf/ */
-window.GUIAS_OK = ["2026-11-29","2026-11-30"];
+window.GUIAS_OK = ["2026-11-29","2026-11-30","2026-12-01"];

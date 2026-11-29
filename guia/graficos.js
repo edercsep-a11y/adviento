@@ -67,5 +67,47 @@ window.GRAF = (function(){
     if (o.nivel >= 5) s += '<text x="190" y="160" font-size="10" text-anchor="middle" fill="#3B2F63" font-style="italic">«¿Cómo creerán si nadie les anuncia?» (Rom 10,14)</text>';
     return s + '</svg>';
   }
-  return { corona: corona, ano: ano, venidas: venidas, cadena: cadena };
+  /* Iconos sencillos centrados en (0,0), unos 26 px */
+  var ICO = {
+    cruz: '<path d="M0 -12 V12 M-8 -4 H8" stroke="#3B2F63" stroke-width="3" stroke-linecap="round"/>',
+    corazon: '<path d="M0 10 C-14 0 -12 -10 -5 -10 C-2 -10 0 -7 0 -5 C0 -7 2 -10 5 -10 C12 -10 14 0 0 10Z" fill="#FFF6DC" stroke="#3B2F63" stroke-width="1.8"/>',
+    estrella: '<path d="M0 -12 l3.5 7.5 8 1 -6 5.5 1.6 8 -7.1 -4 -7.1 4 1.6 -8 -6 -5.5 8 -1z" fill="#FFF6DC" stroke="#3B2F63" stroke-width="1.6"/>',
+    pan: '<path d="M-11 4 C-11 -8 11 -8 11 4 Z M-11 4 H11" fill="#FFF6DC" stroke="#3B2F63" stroke-width="1.8"/><path d="M-5 -3 l2 -3 M0 -4 l2 -3 M5 -3 l2 -3" stroke="#3B2F63" stroke-width="1.4"/>',
+    casa: '<path d="M-11 0 L0 -11 L11 0 M-8 -2 V10 H8 V-2" fill="none" stroke="#3B2F63" stroke-width="2" stroke-linejoin="round"/><rect x="-3" y="3" width="6" height="7" fill="#3B2F63"/>',
+    roca: '<path d="M-12 9 L-8 -3 L-1 -8 L7 -5 L12 9 Z" fill="#FFF6DC" stroke="#3B2F63" stroke-width="1.8"/>',
+    ojo: '<path d="M-12 0 Q0 -11 12 0 Q0 11 -12 0Z" fill="#FFF6DC" stroke="#3B2F63" stroke-width="1.8"/><circle r="3.6" fill="#3B2F63"/>',
+    mano: '<path d="M-7 10 V-2 M-7 -2 V-9 M-3 -2 V-11 M1 -2 V-10 M5 0 V-7 M-7 10 H5 Q9 6 9 0 L5 0" fill="none" stroke="#3B2F63" stroke-width="1.8" stroke-linecap="round"/>',
+    vela: '<rect x="-4" y="-4" width="8" height="15" rx="1.5" fill="#FFF6DC" stroke="#3B2F63" stroke-width="1.6"/><path d="M0 -14 C4 -10 3 -6 0 -6 C-3 -6 -4 -10 0 -14Z" fill="#F2B45A" stroke="#3B2F63" stroke-width="1.2"/>',
+    libro: '<path d="M0 -7 C-4 -10 -9 -10 -12 -8 V9 C-9 7 -4 7 0 10 C4 7 9 7 12 9 V-8 C9 -10 4 -10 0 -7Z M0 -7 V10" fill="#FFF6DC" stroke="#3B2F63" stroke-width="1.6"/>',
+    paloma: '<path d="M-12 2 Q-4 -2 0 -8 Q2 -2 6 -3 L12 -7 L9 1 Q4 9 -6 6 Z" fill="#FFF6DC" stroke="#3B2F63" stroke-width="1.6" stroke-linejoin="round"/>',
+    corona: '<path d="M-11 7 L-11 -6 L-5 0 L0 -9 L5 0 L11 -6 L11 7 Z" fill="#F2B45A" stroke="#3B2F63" stroke-width="1.6" stroke-linejoin="round"/>',
+    sol: '<circle r="6" fill="#F2B45A" stroke="#3B2F63" stroke-width="1.6"/><path d="M0 -13 V-9 M0 9 V13 M-13 0 H-9 M9 0 H13 M-9 -9 l3 3 M6 6 l3 3 M9 -9 l-3 3 M-6 6 l-3 3" stroke="#3B2F63" stroke-width="1.6" stroke-linecap="round"/>',
+    persona: '<circle cy="-6" r="5" fill="#FFF6DC" stroke="#3B2F63" stroke-width="1.6"/><path d="M-10 11 Q0 -6 10 11" fill="none" stroke="#3B2F63" stroke-width="1.8"/>',
+    nino: '<circle cy="-4" r="4.5" fill="#FFF6DC" stroke="#3B2F63" stroke-width="1.6"/><path d="M-7 11 Q0 -1 7 11" fill="none" stroke="#3B2F63" stroke-width="1.8"/>',
+    voz: '<path d="M-10 -4 H-5 L3 -10 V10 L-5 4 H-10 Z" fill="#FFF6DC" stroke="#3B2F63" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 -5 Q11 0 7 5" fill="none" stroke="#3B2F63" stroke-width="1.6"/>',
+    camino: '<path d="M-6 12 Q-2 0 -5 -12 M6 12 Q2 0 5 -12" fill="none" stroke="#3B2F63" stroke-width="1.8"/><path d="M0 9 V5 M0 1 V-3 M0 -7 V-10" stroke="#3B2F63" stroke-width="1.6"/>',
+    agua: '<path d="M0 -12 C6 -4 9 0 9 4 A9 9 0 0 1 -9 4 C-9 0 -6 -4 0 -12Z" fill="#B7D8EE" stroke="#3B2F63" stroke-width="1.6"/>',
+    llave: '<circle cx="-5" cy="0" r="5" fill="#FFF6DC" stroke="#3B2F63" stroke-width="1.8"/><path d="M0 0 H12 M8 0 V5 M11 0 V4" stroke="#3B2F63" stroke-width="1.8"/>',
+    musica: '<path d="M-4 8 V-9 L9 -12 V5" fill="none" stroke="#3B2F63" stroke-width="1.8"/><circle cx="-7" cy="8" r="3.4" fill="#3B2F63"/><circle cx="6" cy="5" r="3.4" fill="#3B2F63"/>',
+    rosa: '<circle r="6" fill="#E58FB0" stroke="#3B2F63" stroke-width="1.6"/><path d="M0 6 V13 M0 10 Q-5 8 -6 5" fill="none" stroke="#3B2F63" stroke-width="1.6"/>',
+    trigo: '<path d="M0 12 V-12" stroke="#3B2F63" stroke-width="1.6"/><path d="M0 -9 l-4 -3 M0 -9 l4 -3 M0 -4 l-5 -3 M0 -4 l5 -3 M0 1 l-5 -3 M0 1 l5 -3" stroke="#3B2F63" stroke-width="1.6"/>',
+    nube: '<path d="M-10 6 A5 5 0 0 1 -9 -3 A7 7 0 0 1 4 -6 A6 6 0 0 1 11 6 Z" fill="#FFF6DC" stroke="#3B2F63" stroke-width="1.6"/>'
+  };
+  /* Esquema del día: lee window.GUIA.flujo = { t, tk, pie, nodos: [[nombre, detalle, color, icono]] } */
+  function flujo(o){
+    var D = (window.GUIA && window.GUIA.flujo) || { nodos: [] }, N = D.nodos, n = N.length || 1, W = 380, paso = (W - 60) / Math.max(1, n - 1);
+    var s = '<svg viewBox="0 0 ' + W + ' 176" xmlns="http://www.w3.org/2000/svg" style="' + F + '">';
+    N.forEach(function(q, k){
+      var x = n === 1 ? W / 2 : 30 + k * paso;
+      if (k < n - 1) s += '<path d="M' + (x + 27) + ' 80 H' + (x + paso - 30) + '" stroke="#3B2F63" stroke-width="2.4"/><path d="M' + (x + paso - 30) + ' 80 l-8 -5 v10z" fill="#3B2F63"/>';
+      s += '<circle cx="' + x + '" cy="80" r="26" fill="' + col(q[2] || "#E9C98E", o) + '" stroke="#3B2F63" stroke-width="2.4"/>';
+      s += '<g transform="translate(' + x + ' 80)">' + (ICO[q[3]] || ICO.estrella).replace(/#FFF6DC|#F2B45A|#B7D8EE|#E58FB0/g, function(c){ return o.pintar ? "#FFFFFF" : c; }) + '</g>';
+      s += '<text x="' + x + '" y="126" font-size="11.5" font-weight="700" text-anchor="middle" fill="#3B2F63">' + q[0] + '</text>';
+      if (o.nivel >= 3 && q[1]) s += '<text x="' + x + '" y="141" font-size="9.6" text-anchor="middle" fill="#3B2F63">' + q[1] + '</text>';
+    });
+    s += '<text x="' + (W / 2) + '" y="26" font-size="12" text-anchor="middle" fill="#A32A1E" font-weight="700">' + (o.nivel >= 3 ? (D.t || "") : (D.tk || D.t || "")) + '</text>';
+    if (o.nivel >= 5 && D.pie) s += '<text x="' + (W / 2) + '" y="164" font-size="10" text-anchor="middle" fill="#3B2F63" font-style="italic">' + D.pie + '</text>';
+    return s + '</svg>';
+  }
+  return { corona: corona, ano: ano, venidas: venidas, cadena: cadena, flujo: flujo };
 })();
