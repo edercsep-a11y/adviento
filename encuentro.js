@@ -173,10 +173,23 @@
     var puede = abierto(d);
     $("#destacado").innerHTML = '<p class="rubrica">' + que + '</p><h2>Día ' + (i + 1) + ': ' + esc(d.titulo) + '</h2><p class="cel">' + esc(DIA.mayus(DIA.fechaLarga(d.f))) + ', ' + esc(d.cel) + '</p>' +
       '<div class="acciones">' + (puede ? '<button class="btn vela" type="button" id="bEmpezar">' + (n && d.f !== HOY ? 'Continuar en el día ' + (i + 1) : 'Empezar el encuentro') + '</button>' : '<span class="btn linea" aria-disabled="true">Se abre a las 12:00 a. m.</span>') +
-      (puede ? '<a class="btn linea" href="' + DIA.datos(i).pdf + '" download="' + DIA.datos(i).pdfNombre + '">Descargar el PDF</a><a class="btn linea" href="' + invitaWa(DIA.datos(i)) + '" target="_blank" rel="noopener">Compartir</a>' : '') +
+      (puede ? '<a class="btn linea" href="' + invitaWa(DIA.datos(i)) + '" target="_blank" rel="noopener">Compartir</a>' : '') +
       '<a class="btn linea" href="' + esc(A.grupo) + '" target="_blank" rel="noopener">Grupo de WhatsApp</a></div>' +
+      (puede ? materiales(i) : '') +
       '<p class="nota-juntos">' + esc((window.ENCENDIDO || {}).juntos || "") + '</p>';
     var be = $("#bEmpezar"); if (be) be.addEventListener("click", function(){ abrirDia(i, 0); });
+  }
+  /* materiales del día para descargar */
+  function materiales(i){
+    var n = (i < 9 ? "0" : "") + (i + 1), d = D[i];
+    var L = [["adviento-2026-dia-" + n, "Oración y profundización", "Jóvenes y adultos", "Oracion-y-profundizacion"]];
+    if ((window.GUIAS_OK || []).indexOf(d.f) >= 0) {
+      L.push(["guia-docente-dia-" + n, "Guía para quien guía", "Docentes, padres y grupos", "Guia-para-quien-guia"]);
+      L.push(["fichas-estudiante-dia-" + n, "Fichas del estudiante", "Inicial a 5.º de Secundaria", "Fichas-del-estudiante"]);
+    }
+    return '<div class="materiales"><p class="mat-tit">' + ICO.pdf + 'Materiales del día ' + (i + 1) + ' para descargar</p><div class="mat-btns">' +
+      L.map(function(m){ return '<a class="btn baja" href="/adviento/pdf/' + m[0] + '.pdf" download="Adviento-2026-Dia-' + n + '-' + m[3] + '.pdf"><b>' + m[1] + '</b><small>' + m[2] + ' · PDF</small></a>'; }).join("") +
+      '</div></div>';
   }
   function detalleDia(i){
     var x = DIA.datos(i), d = D[i], ok = abierto(d);
@@ -187,8 +200,7 @@
       (x.santo ? '<div><h4>Palabra de los santos</h4><p>' + esc(x.santo.a) + '</p></div>' : '') +
       '<div><h4>Propósito</h4><p>' + esc(d.vivir) + '</p></div>' +
       '<div class="acciones">' + (ok
-        ? '<button class="btn vela" type="button" data-empezar="' + i + '">' + (vividos[d.f] ? 'Volver a vivir este día' : 'Empezar este día') + '</button><a class="btn linea" href="' + x.pdf + '" download="' + x.pdfNombre + '">Oración y profundización</a><a class="btn linea" href="' + invitaWa(x) + '" target="_blank" rel="noopener">Compartir</a>' +
-          ((window.GUIAS_OK || []).indexOf(d.f) >= 0 ? '<a class="btn linea" href="/adviento/pdf/guia-docente-dia-' + (i < 9 ? "0" : "") + (i + 1) + '.pdf" download>Guía para docentes, padres y grupos</a><a class="btn linea" href="/adviento/pdf/fichas-estudiante-dia-' + (i < 9 ? "0" : "") + (i + 1) + '.pdf" download>Fichas del estudiante</a>' : '')
+        ? '<button class="btn vela" type="button" data-empezar="' + i + '">' + (vividos[d.f] ? 'Volver a vivir este día' : 'Empezar este día') + '</button><a class="btn linea" href="' + invitaWa(x) + '" target="_blank" rel="noopener">Compartir</a>' + '</div>' + materiales(i) + '<div hidden>'
         : '<span class="btn linea" aria-disabled="true">' + ICO.candado.replace('<svg', '<svg width="18" height="18"') + 'Se abre el ' + esc(DIA.fechaLarga(d.f)) + ' a las 12:00 a. m.</span>') +
       '</div></div>';
   }
@@ -264,8 +276,8 @@
       '<h1 class="e-titulo">' + esc(x.titulo) + '</h1>' +
       '<p class="cel">' + esc(x.cel) + '</p>' +
       '<p class="datos"><i aria-hidden="true"></i>Color litúrgico ' + esc(x.colorNombre.toLowerCase()) + '. ' + ORD[x.semana - 1] + ' semana: ' + esc(x.semanaNombre) + '.</p>' +
-      '<div class="acciones-portada"><a class="btn linea" href="' + x.pdf + '" download="' + x.pdfNombre + '">' + ICO.pdf + 'Descargar el PDF</a>' +
-        '<a class="btn linea" href="' + invitaWa(x) + '" target="_blank" rel="noopener">' + ICO.wa + 'Compartir</a></div>' +
+      materiales(x.i != null ? x.i : D.findIndex(function(o){ return o.f === x.f; })) +
+      '<div class="acciones-portada"><a class="btn linea" href="' + invitaWa(x) + '" target="_blank" rel="noopener">' + ICO.wa + 'Compartir</a></div>' +
       '<p class="e-nota">' + esc((window.ENCENDIDO || {}).juntos || "") + '</p>' +
       '<p class="teclas">Quien guía avanza con <kbd>→</kbd> o <kbd>Espacio</kbd>, vuelve con <kbd>←</kbd> y pone pantalla completa con <kbd>F</kbd>.</p>' +
       '</div>' + coronaHTML() + '</div>', { tipo: "portada", previa: !!x.enc });
