@@ -113,7 +113,7 @@
     setTimeout(function(){ inp.focus(); }, 300);
     f.addEventListener("submit", function(ev){
       ev.preventDefault();
-      var v = inp.value.replace(/\s+/g, "").toUpperCase();
+      var v = inp.value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "").toUpperCase();
       if (!v) return;
       if (!window.crypto || !crypto.subtle) { entrar(); return; }
       sha256(v).then(function(h){
