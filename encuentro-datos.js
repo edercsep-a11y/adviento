@@ -11,7 +11,7 @@
 */
 window.ENCUENTRO = {
   /* Contraseña de entrada (se guarda solo su huella SHA-256, no el texto). */
-  claveHash: "a09725777839c6062d4d665f5637a2e0ea91671cceb874f15b9ba14dfa591d0a",
+  claveHash: "25a54f2c792e7d4e5c9dd52540de4c4e90ac7ed203e0198d8ce2b0e15a8f3213",
   /* true = todos los días abiertos para revisar. Cámbialo a false para que cada día
      se abra a las 12:00 a. m. (hora de Lima) de su fecha. */
   abrirTodo: false,
