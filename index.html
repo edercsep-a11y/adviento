@@ -425,6 +425,7 @@ footer{background:var(--papel);color:var(--tinta-suave);padding:0 clamp(18px,5vw
 
 <script src="dias.js?v=20261129a"></script>
 <script src="encendido.js?v=20261129a"></script>
+<script src="guia/disponibles.js?v=20261129a"></script>
 <script src="ruta.js?v=20261129a"></script>
 <script>
 (function(){
@@ -687,7 +688,8 @@ footer{background:var(--papel);color:var(--tinta-suave);padding:0 clamp(18px,5vw
       '<button type="button" class="cerrar-x" aria-label="Cerrar la ruta del día">×</button></div>' +
       '<div class="dia-acciones"><a class="btn linea" href="pdf/adviento-2026-dia-' + (i < 9 ? "0" : "") + (i + 1) + '.pdf" download="Adviento-2026-Dia-' + (i < 9 ? "0" : "") + (i + 1) + '-Divina-Data.pdf">Descargar el PDF</a>' +
         '<a class="btn linea" target="_blank" rel="noopener" href="' + enlaceWa(i) + '">Compartir</a>' +
-        (A.grupo ? '<a class="btn linea" href="' + A.grupo + '" target="_blank" rel="noopener">Rezar juntos a las 10 p. m.</a>' : '') + '</div>' +
+        (A.grupo ? '<a class="btn linea" href="' + A.grupo + '" target="_blank" rel="noopener">Rezar juntos a las 10 p. m.</a>' : '') +
+        ((window.GUIAS_OK || []).indexOf(d.f) >= 0 ? '<a class="btn linea" href="pdf/guia-docente-dia-' + (i < 9 ? "0" : "") + (i + 1) + '.pdf" download>Guía del docente</a><a class="btn linea" href="pdf/fichas-estudiante-dia-' + (i < 9 ? "0" : "") + (i + 1) + '.pdf" download>Fichas del estudiante</a>' : '') + '</div>' +
       '<p class="dia-juntos">' + ((window.ENCENDIDO || {}).juntos || "") + '</p>' +
       '<ol class="rail" aria-label="Pasos de la ruta">' + PASOS.map(function(p, k){ return '<li><button type="button" data-k="' + k + '"><b>' + (k + 1) + '</b><span>' + CORTOS[k] + '</span></button></li>'; }).join("") + '</ol>' +
       '<div class="paso" aria-live="polite"></div>' +
