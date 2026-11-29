@@ -14,7 +14,7 @@ window.ENCUENTRO = {
   claveHash: "a09725777839c6062d4d665f5637a2e0ea91671cceb874f15b9ba14dfa591d0a",
   /* true = todos los días abiertos para revisar. Cámbialo a false para que cada día
      se abra a las 12:00 a. m. (hora de Lima) de su fecha. */
-  abrirTodo: true,
+  abrirTodo: false,
 
   signoCruz: "En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.",
   invocacion: "Ven, Señor Jesús",
