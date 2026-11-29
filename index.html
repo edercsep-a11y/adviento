@@ -42,7 +42,7 @@ a{color:inherit}
 .barra .marca{display:flex;align-items:center;text-decoration:none}
 .barra .marca img{height:44px;width:auto}
 .barra nav{display:flex;gap:6px}
-.barra nav a{text-decoration:none;font-size:16px;font-weight:700;padding:10px 14px;border-radius:999px;color:var(--cera);opacity:.85;transition:background-color .2s ease,opacity .2s ease}
+.barra nav a{white-space:nowrap;text-decoration:none;font-size:16px;font-weight:700;padding:10px 14px;border-radius:999px;color:var(--cera);opacity:.85;transition:background-color .2s ease,opacity .2s ease}
 .barra nav a:hover{background:rgba(243,236,221,.08);opacity:1}
 
 /* portada */
@@ -286,6 +286,46 @@ footer{background:var(--papel);color:var(--tinta-suave);padding:0 clamp(18px,5vw
 .pie img{height:52px;width:auto}
 .pie p{margin:0;max-width:46em}
 
+
+/* descargas */
+.descargas{background:var(--papel);color:var(--tinta);padding:20px clamp(18px,5vw,48px) 110px}
+.desc-caja{max-width:var(--ancho);margin:0 auto;border-top:1px solid rgba(30,24,56,.14);padding-top:72px}
+.desc-cabeza{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;align-items:end;margin-bottom:36px}
+.desc-cabeza h2{font-family:var(--display);font-weight:600;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.01em;margin:0}
+.desc-cabeza p{margin:0;color:var(--tinta-suave);max-width:32em}
+.desc-elige{margin:0 0 12px;font-size:16px;font-weight:700;color:var(--tinta-suave)}
+.desc-dias{list-style:none;margin:0 0 32px;padding:0;display:grid;grid-template-columns:repeat(13,1fr);gap:8px}
+.desc-dias button{width:100%;min-height:52px;border-radius:12px;border:1.5px solid rgba(30,24,56,.18);background:#FBF8F1;color:var(--tinta);
+  font:700 18px/1 var(--sans);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.desc-dias button small{font-size:11px;font-weight:700;opacity:.6}
+.desc-dias button:hover{border-color:var(--violeta)}
+.desc-dias button[aria-pressed="true"]{background:var(--noche);border-color:var(--noche);color:var(--cera)}
+.desc-dias button.es-hoy:not([aria-pressed="true"]){border-color:var(--llama);box-shadow:inset 0 0 0 1.5px var(--llama)}
+.desc-titulo{margin:0 0 18px;font-family:var(--display);font-weight:600;font-size:clamp(28px,3vw,38px);line-height:1.1}
+.desc-titulo small{display:block;margin-bottom:6px;font-family:var(--sans);font-size:15px;font-weight:700;color:var(--violeta)}
+.desc-pdfs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pdf-tarjeta{display:flex;flex-direction:column;gap:10px;padding:26px 24px 24px;border-radius:22px;background:#FBF8F1;border:1px solid rgba(30,24,56,.1)}
+.pdf-tarjeta svg.ico{width:44px;height:44px;color:var(--violeta)}
+.pdf-tarjeta h4{margin:0;font-family:var(--display);font-weight:600;font-size:28px;line-height:1.05}
+.pdf-tarjeta .para{margin:0;font-size:15px;font-weight:700;color:var(--violeta)}
+.pdf-tarjeta p{margin:0;font-size:17px;color:var(--tinta-suave)}
+.pdf-tarjeta .btn{margin-top:auto;background:var(--noche);color:var(--cera);width:100%}
+.pdf-tarjeta .btn:hover{background:var(--violeta)}
+.pdf-tarjeta .peso{font-size:14px;color:var(--tinta-suave);text-align:center;margin-top:-2px}
+.btn.baja{background:var(--cera);color:var(--tinta)}
+.btn.baja:hover{background:#fff}
+.dia-descargas{margin:10px clamp(20px,4vw,48px) 0;padding:16px 18px;border-radius:18px;background:rgba(243,236,221,.06);border:1px solid rgba(243,236,221,.14)}
+.dia-descargas p{margin:0 0 10px;font-size:15px;font-weight:700;color:var(--llama-suave)}
+.dia-descargas div{display:flex;flex-wrap:wrap;gap:10px}
+.dia-descargas .btn{min-height:48px;padding:10px 16px;font-size:15px}
+@media (max-width:860px){
+  .desc-cabeza{grid-template-columns:1fr}
+  .desc-pdfs{grid-template-columns:1fr}
+  .desc-dias{grid-template-columns:repeat(7,1fr)}
+}
+@media (max-width:640px){.dia-descargas .btn{width:100%}.desc-dias button small{display:none}.desc-dias button{min-height:46px}}
+
+@media (max-width:480px){.barra nav a:nth-child(2){display:none}.barra nav a{padding:9px 11px;font-size:15px}}
 /* responsive */
 @media (max-width:1060px){
   .dias{grid-template-columns:repeat(4,1fr)}
@@ -324,6 +364,7 @@ footer{background:var(--papel);color:var(--tinta-suave);padding:0 clamp(18px,5vw
     <a href="#bienvenida">Bienvenida</a>
     <a href="#como">La ruta</a>
     <a href="#camino">El camino</a>
+    <a href="#descargas">Descargas</a>
   </nav>
 </header>
 
@@ -402,6 +443,18 @@ footer{background:var(--papel);color:var(--tinta-suave);padding:0 clamp(18px,5vw
     <div id="semanas"></div>
   </section>
 
+  <section class="descargas" id="descargas" aria-labelledby="descTit">
+    <div class="desc-caja">
+      <div class="desc-cabeza">
+        <h2 id="descTit">Materiales para descargar</h2>
+        <p>Cada día tiene tres PDF listos para imprimir o compartir: la oración para jóvenes y adultos, la guía para quien acompaña y las fichas para los estudiantes. Puedes descargarlos con anticipación para preparar tus sesiones.</p>
+      </div>
+      <p class="desc-elige" id="descElige">Elige el día:</p>
+      <ul class="desc-dias" id="descDias" aria-labelledby="descElige"></ul>
+      <div id="descDia" aria-live="polite"></div>
+    </div>
+  </section>
+
   <section class="final" aria-labelledby="finalTit">
     <div class="final-caja">
       <div>
@@ -425,7 +478,7 @@ footer{background:var(--papel);color:var(--tinta-suave);padding:0 clamp(18px,5vw
 
 <script src="dias.js?v=20261129a"></script>
 <script src="encendido.js?v=20261129a"></script>
-<script src="guia/disponibles.js?v=20261129a"></script>
+<script src="guia/disponibles.js?v=20261129g"></script>
 <script src="ruta.js?v=20261129a"></script>
 <script>
 (function(){
@@ -686,10 +739,11 @@ footer{background:var(--papel);color:var(--tinta-suave);padding:0 clamp(18px,5vw
     return '<div class="ruta-cab"><div><p class="sala-meta">Día ' + (i + 1) + ' de 26, ' + fechaLarga(d.f) + '</p><h3>' + d.titulo + '</h3>' +
       '<p class="sala-cel"><i class="punto ' + d.color + '" aria-hidden="true"></i>' + d.cel + (d.ant ? '. Antífona: ' + d.ant : '') + '</p></div>' +
       '<button type="button" class="cerrar-x" aria-label="Cerrar la ruta del día">×</button></div>' +
-      '<div class="dia-acciones"><a class="btn linea" href="pdf/adviento-2026-dia-' + (i < 9 ? "0" : "") + (i + 1) + '.pdf" download="Adviento-2026-Dia-' + (i < 9 ? "0" : "") + (i + 1) + '-Divina-Data.pdf">Oración y profundización (PDF)</a>' +
+      '<div class="dia-descargas"><p>Descarga los materiales de este día</p><div>' + botonesPdf(i, "btn baja") + '</div></div>' +
+      '<div class="dia-acciones">' +
         '<a class="btn linea" target="_blank" rel="noopener" href="' + enlaceWa(i) + '">Compartir</a>' +
         (A.grupo ? '<a class="btn linea" href="' + A.grupo + '" target="_blank" rel="noopener">Rezar juntos a las 10 p. m.</a>' : '') +
-        ((window.GUIAS_OK || []).indexOf(d.f) >= 0 ? '<a class="btn linea" href="pdf/guia-docente-dia-' + (i < 9 ? "0" : "") + (i + 1) + '.pdf" download>Guía para docentes, padres y grupos</a><a class="btn linea" href="pdf/fichas-estudiante-dia-' + (i < 9 ? "0" : "") + (i + 1) + '.pdf" download>Fichas del estudiante</a>' : '') + '</div>' +
+        '</div>' +
       '<p class="dia-juntos">' + ((window.ENCENDIDO || {}).juntos || "") + '</p>' +
       '<ol class="rail" aria-label="Pasos de la ruta">' + PASOS.map(function(p, k){ return '<li><button type="button" data-k="' + k + '"><b>' + (k + 1) + '</b><span>' + CORTOS[k] + '</span></button></li>'; }).join("") + '</ol>' +
       '<div class="paso" aria-live="polite"></div>' +
@@ -776,6 +830,50 @@ footer{background:var(--papel);color:var(--tinta-suave);padding:0 clamp(18px,5vw
 
   [].forEach.call(document.querySelectorAll(".js-grupo"), function(a){ if (A.grupo) a.href = A.grupo; else a.hidden = true; });
   $("#waPagina").href = "https://wa.me/?text=" + encodeURIComponent("Vivamos juntos el Adviento día a día: una ruta de oración y un video cada día, del 29 de noviembre al 24 de diciembre, y cada noche a las 10:00 p. m. rezamos juntos. Entra aquí y conoce todo lo que ofrece Divina Data: " + URL_PAGINA + (A.grupo ? " Grupo de WhatsApp: " + A.grupo : ""));
+
+  /* descargas */
+  var ICO_BAJA = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+  function nn(i){ return (i < 9 ? "0" : "") + (i + 1); }
+  function pdfsDe(i){
+    var d = D[i], L = [{ f: "adviento-2026-dia-" + nn(i), n: "Adviento-2026-Dia-" + nn(i) + "-Oracion-y-profundizacion.pdf", t: "Oración y profundización", c: "Oración y profundización (PDF)",
+      para: "Para jóvenes y adultos", d: "La oración del día y un momento de aprender: cinco estaciones, esquema, quiz, glosario, lectio divina, examen y compromisos para toda la semana.", pg: "PDF de unas 10 páginas",
+      ico: '<path d="M12 3v3M12 3c-1.6 2-2.4 3.4-2.4 4.6a2.4 2.4 0 0 0 4.8 0C14.4 6.4 13.6 5 12 3Z"/><rect x="9" y="11" width="6" height="10" rx="1.2"/><path d="M5 21h14"/>' }];
+    if ((window.GUIAS_OK || []).indexOf(d.f) >= 0) {
+      L.push({ f: "guia-docente-dia-" + nn(i), n: "Adviento-2026-Dia-" + nn(i) + "-Guia-para-quien-guia.pdf", t: "Guía para quien guía", c: "Guía para docentes, padres y grupos",
+        para: "Para docentes, catequistas, padres y grupos", d: "Cinco dimensiones para preparar el tema, una sesión en familia, una sesión para grupos parroquiales y una página para cada grado.", pg: "PDF de 20 páginas",
+        ico: '<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5C9.5 18 6.5 18 4 19Z"/><path d="M12 6v13.5"/>' });
+      L.push({ f: "fichas-estudiante-dia-" + nn(i), n: "Adviento-2026-Dia-" + nn(i) + "-Fichas-del-estudiante.pdf", t: "Fichas del estudiante", c: "Fichas del estudiante",
+        para: "De Inicial 3 años a 5.º de Secundaria", d: "Un cuadernillo con 14 fichas para pintar, unir, completar y escribir, una por grado, con su compromiso y su oración.", pg: "PDF de 15 páginas",
+        ico: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>' });
+    }
+    return L;
+  }
+  function botonesPdf(i, clase){
+    return pdfsDe(i).map(function(p){ return '<a class="' + clase + '" href="pdf/' + p.f + '.pdf" download="' + p.n + '">' + ICO_BAJA + p.c + '</a>'; }).join("");
+  }
+  (function(){
+    var lista = $("#descDias"), caja = $("#descDia");
+    if (!lista || !caja) return;
+    var sel = idxHoy >= 0 ? idxHoy : (DESPUES ? N - 1 : 0);
+    lista.innerHTML = D.map(function(d, i){
+      return '<li><button type="button" data-i="' + i + '" aria-pressed="' + (i === sel) + '"' + (i === idxHoy ? ' class="es-hoy"' : '') + ' aria-label="Día ' + (i + 1) + ', ' + fechaLarga(d.f) + '">' + (i + 1) + '<small>' + fechaCorta(d.f) + '</small></button></li>';
+    }).join("");
+    function pinta(i){
+      var d = D[i];
+      caja.innerHTML = '<h3 class="desc-titulo"><small>Día ' + (i + 1) + ', ' + fechaLarga(d.f) + (i === idxHoy ? ' · hoy' : '') + '</small>' + d.titulo + '</h3>' +
+        '<div class="desc-pdfs">' + pdfsDe(i).map(function(p){
+          return '<article class="pdf-tarjeta"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p.ico + '</svg>' +
+            '<h4>' + p.t + '</h4><p class="para">' + p.para + '</p><p>' + p.d + '</p>' +
+            '<a class="btn" href="pdf/' + p.f + '.pdf" download="' + p.n + '">' + ICO_BAJA + 'Descargar PDF</a><span class="peso">' + p.pg + '</span></article>';
+        }).join("") + '</div>';
+    }
+    lista.addEventListener("click", function(e){
+      var b = e.target.closest("button"); if (!b) return;
+      [].forEach.call(lista.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      pinta(+b.dataset.i);
+    });
+    pinta(sel);
+  })();
 
   /* abrir un día desde el enlace (#dia-2026-12-03) */
   var m = location.hash.match(/^#dia-(\d{4}-\d{2}-\d{2})$/);
