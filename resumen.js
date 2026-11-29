@@ -24,7 +24,9 @@
     if (!ev) { ev = lects[lects.length - 1]; previas = lects.slice(0, -1); }
     var libro = (ev.cita.match(/^(Mt|Mc|Lc|Jn)/) || [])[1];
     var sem = semanaDe(d.f);
+    var C = window.ENCENDIDO, domingo = partes(d.f).getUTCDay() === 0;
     return {
+      domingo: domingo, enc: domingo && C ? (C.semanas[sem] || null) : null, bendicion: domingo && sem === 1 && C ? C.bendicion : null,
       i: i, n: i + 1, f: d.f, cel: d.cel, rango: d.rango, color: d.color, titulo: d.titulo,
       fecha: fechaLarga(d.f), fechaCorta: fechaCorta(d.f), semana: sem,
       semanaNombre: (A.semanas[sem - 1] || {}).nombre || "", vela: CUAL_VELA[sem] || "",
@@ -50,7 +52,13 @@
     var palabra = x.previas.map(function(l){
       return '<li><b>' + esc(l.etiqueta) + ': ' + esc(l.cita) + '</b><span>' + esc(l.res) + '</span></li>';
     }).join("");
-    return '' +
+    var C = window.ENCENDIDO || {};
+    var enc = x.enc ? '<section class="r-bloque r-vela"><h3>Encendimos la vela</h3><p class="r-sub">Domingo de Adviento: se enciende ' + esc(x.enc.vela) + '</p>' +
+      '<p>' + esc(x.enc.monicion) + '</p>' +
+      '<p class="r-cita-biblica">' + esc(x.enc.lectura.cita) + '</p><blockquote class="r-cita">«' + esc(x.enc.lectura.texto) + '»</blockquote>' +
+      (x.bendicion ? '<p class="r-sub">Bendición de la corona</p><p class="r-oracion">' + esc(x.bendicion.texto) + '</p>' : '') +
+      '<p class="r-sub">Oración para encender la vela</p><p class="r-oracion">' + esc(x.enc.oracion) + '</p></section>' : '';
+    return enc +
       '<section class="r-bloque r-clave"><h3>La luz de hoy</h3><p class="r-grande">' + esc(x.med) + '</p></section>' +
       '<section class="r-bloque"><h3>Escuchamos la Palabra</h3><ul class="r-lista">' + palabra + '</ul></section>' +
       '<section class="r-bloque"><h3>Acogimos el Evangelio</h3><p class="r-cita-biblica">' + esc(x.evangelio.cita) + (x.evangelista ? ', según san ' + esc(x.evangelista) : '') + '</p><p>' + esc(x.evangelio.res) + '</p></section>' +

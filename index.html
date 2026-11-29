@@ -217,6 +217,10 @@ a{color:inherit}
 .preces{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
 .preces li{padding:14px 18px;border-radius:14px;background:rgba(243,236,221,.05);font-size:18px}
 .preces li span{display:block;margin-top:4px;font-family:var(--display);font-style:italic;font-size:22px;color:var(--llama-suave)}
+.dia-acciones{display:flex;flex-wrap:wrap;gap:10px;padding:6px clamp(20px,4vw,48px) 0}
+.dia-acciones .btn{min-height:44px;padding:9px 16px;font-size:15px}
+.dia-juntos{margin:8px 0 4px;padding:0 clamp(20px,4vw,48px);font-size:15px;font-style:italic;color:rgba(243,236,221,.72)}
+.corona-lista{margin:6px 0 0;padding-left:1.1em}.corona-lista li{margin:.35em 0}
 .sala-acciones{display:flex;flex-wrap:wrap;gap:10px}
 .sala-acciones .btn{min-height:48px;padding:10px 18px;font-size:16px}
 .btn.vivir{background:var(--cera);color:var(--tinta)}
@@ -419,8 +423,9 @@ footer{background:var(--papel);color:var(--tinta-suave);padding:0 clamp(18px,5vw
   </div>
 </footer>
 
-<script src="dias.js?v=20261128a"></script>
-<script src="ruta.js?v=20261128a"></script>
+<script src="dias.js?v=20261129a"></script>
+<script src="encendido.js?v=20261129a"></script>
+<script src="ruta.js?v=20261129a"></script>
 <script>
 (function(){
   "use strict";
@@ -627,11 +632,26 @@ footer{background:var(--papel);color:var(--tinta-suave);padding:0 clamp(18px,5vw
   function pasoHTML(i, k){
     var d = D[i], r = (window.RUTA || {})[d.f] || {res:[], preg:[], preces:[]}, n = velasDe(d);
     var ev = d.lects.length - 1;
-    if (k === 0) return '<h4>' + PASOS[0] + '</h4><p class="guia">Busca un lugar tranquilo. Si tienes corona de Adviento, enciéndela.</p>' +
+    if (k === 0) {
+      var C = window.ENCENDIDO || {}, dom = new Date(d.f + "T12:00:00").getDay() === 0, e = dom && C.semanas ? C.semanas[n] : null;
+      var bien = i === 0 && C.bienvenida ? '<div class="caja"><h5><small>Primer día</small>' + C.bienvenida.titulo + '</h5><p>' + C.bienvenida.texto + '</p><p><em>' + C.bienvenida.nota + '</em></p></div>' +
+        '<div class="caja"><h5><small>Para entender</small>' + C.corona.titulo + '</h5><ul class="corona-lista">' + C.corona.puntos.map(function(p){ return '<li>' + p + '</li>'; }).join("") + '</ul></div>' : '';
+      if (e) return '<h4>' + PASOS[0] + '</h4>' + bien +
+        '<p class="guia">' + C.intro + '</p>' +
+        '<p class="rezo"><small>Nos santiguamos</small>En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.</p>' +
+        '<p class="rezo"><small>Quien guía</small>' + C.versiculo[0] + '<br><small style="margin:8px 0 0">Todos</small><b>' + C.versiculo[1] + '</b></p>' +
+        '<div class="caja"><h5><small>Domingo de Adviento</small>Encendemos ' + e.vela + '</h5><p>' + e.monicion + '</p></div>' +
+        '<p class="rezo"><small>Lectura breve, ' + e.lectura.cita + '</small><em>«' + e.lectura.texto + '»</em></p>' +
+        (n === 1 && C.bendicion ? '<p class="guia" style="margin:0">' + C.bendicion.rubrica + '</p><p class="rezo"><small>Bendición de la corona</small>' + C.bendicion.texto + '</p>' : '') +
+        '<p class="rezo"><small>Se enciende ' + e.vela + (n > 1 ? ', con las de los domingos anteriores, ' : ', ') + 'mientras rezamos</small>' + e.oracion + '</p>' +
+        '<p class="rezo"><small>Con la vela encendida, decimos tres veces, despacio</small><em>Ven, Señor Jesús.</em></p>' +
+        '<div class="caja"><h5><small>Hoy celebramos</small>' + d.cel + '</h5><p>' + d.aprende.p + '</p></div>';
+      return '<h4>' + PASOS[0] + '</h4>' + bien + '<p class="guia">Busca un lugar tranquilo. Si tienes corona de Adviento, enciéndela.</p>' +
       '<p class="rezo"><small>Encendemos</small>' + (n === 1 ? "La primera vela de la corona" : n === 2 ? "Dos velas de la corona" : n === 3 ? "Tres velas: hoy brilla también la rosa" : "Las cuatro velas de la corona") + '</p>' +
       '<p class="rezo"><small>Nos santiguamos</small>En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.</p>' +
       '<p class="rezo"><small>Invocamos, tres veces, despacio</small><em>Ven, Señor Jesús.</em></p>' +
       '<div class="caja"><h5><small>Hoy celebramos</small>' + d.cel + '</h5><p>' + d.aprende.p + '</p></div>';
+    }
     if (k === 1) {
       var h = '<h4>' + PASOS[1] + '</h4><p class="guia">Lee despacio en tu Biblia o en el enlace. Aquí tienes de qué trata cada lectura.</p>';
       for (var j = 0; j < ev; j++) h += '<div class="lect"><p class="et">' + d.lects[j][0] + '</p><p class="ci">' + d.lects[j][1] + '</p><p class="re">' + (r.res[j] || "") + '</p></div>';
@@ -665,13 +685,17 @@ footer{background:var(--papel);color:var(--tinta-suave);padding:0 clamp(18px,5vw
     return '<div class="ruta-cab"><div><p class="sala-meta">Día ' + (i + 1) + ' de 26, ' + fechaLarga(d.f) + '</p><h3>' + d.titulo + '</h3>' +
       '<p class="sala-cel"><i class="punto ' + d.color + '" aria-hidden="true"></i>' + d.cel + (d.ant ? '. Antífona: ' + d.ant : '') + '</p></div>' +
       '<button type="button" class="cerrar-x" aria-label="Cerrar la ruta del día">×</button></div>' +
+      '<div class="dia-acciones"><a class="btn linea" href="pdf/adviento-2026-dia-' + (i < 9 ? "0" : "") + (i + 1) + '.pdf" download="Adviento-2026-Dia-' + (i < 9 ? "0" : "") + (i + 1) + '-Divina-Data.pdf">Descargar el PDF</a>' +
+        '<a class="btn linea" target="_blank" rel="noopener" href="' + enlaceWa(i) + '">Compartir</a>' +
+        (A.grupo ? '<a class="btn linea" href="' + A.grupo + '" target="_blank" rel="noopener">Rezar juntos a las 10 p. m.</a>' : '') + '</div>' +
+      '<p class="dia-juntos">' + ((window.ENCENDIDO || {}).juntos || "") + '</p>' +
       '<ol class="rail" aria-label="Pasos de la ruta">' + PASOS.map(function(p, k){ return '<li><button type="button" data-k="' + k + '"><b>' + (k + 1) + '</b><span>' + CORTOS[k] + '</span></button></li>'; }).join("") + '</ol>' +
       '<div class="paso" aria-live="polite"></div>' +
       '<div class="ruta-nav"><button type="button" class="btn atras">Paso anterior</button><button type="button" class="btn luz sigue">Siguiente paso</button></div>';
   }
   function enlaceWa(i){
     var d = D[i];
-    var txt = "Adviento día a día, día " + (i + 1) + " de 26 (" + fechaLarga(d.f) + "): «" + d.titulo + "». Evangelio: " + d.lects[d.lects.length - 1][1] + ". Recorre la ruta de oración de hoy y conoce todo lo que ofrece Divina Data: " + URL_PAGINA;
+    var txt = "🕯️ Adviento día a día, día " + (i + 1) + " de 26 (" + fechaLarga(d.f) + "): «" + d.titulo + "». Evangelio: " + d.lects[d.lects.length - 1][1] + ".\n\n" + ((window.ENCENDIDO || {}).juntos || "") + "\n\nRecorre la ruta de oración de hoy y conoce todo lo que ofrece Divina Data: " + URL_PAGINA + (A.grupo ? "\nGrupo de WhatsApp: " + A.grupo : "");
     return "https://wa.me/?text=" + encodeURIComponent(txt);
   }
   function pararReloj(){ if (reloj) { clearInterval(reloj); reloj = null; } }

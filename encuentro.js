@@ -29,6 +29,8 @@
   function colorDe(d){ return COLORES[d.color] || COLORES.morado; }
 
   var ICO = {
+    pdf: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+    wa: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>',
     candado: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
     abierto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.8-1.2"/></svg>',
     hecho: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>',
@@ -171,7 +173,9 @@
     var puede = abierto(d);
     $("#destacado").innerHTML = '<p class="rubrica">' + que + '</p><h2>Día ' + (i + 1) + ': ' + esc(d.titulo) + '</h2><p class="cel">' + esc(DIA.mayus(DIA.fechaLarga(d.f))) + ', ' + esc(d.cel) + '</p>' +
       '<div class="acciones">' + (puede ? '<button class="btn vela" type="button" id="bEmpezar">' + (n && d.f !== HOY ? 'Continuar en el día ' + (i + 1) : 'Empezar el encuentro') + '</button>' : '<span class="btn linea" aria-disabled="true">Se abre a las 12:00 a. m.</span>') +
-      '<a class="btn linea" href="' + esc(A.grupo) + '" target="_blank" rel="noopener">Grupo de WhatsApp</a></div>';
+      (puede ? '<a class="btn linea" href="' + DIA.datos(i).pdf + '" download="' + DIA.datos(i).pdfNombre + '">Descargar el PDF</a><a class="btn linea" href="' + invitaWa(DIA.datos(i)) + '" target="_blank" rel="noopener">Compartir</a>' : '') +
+      '<a class="btn linea" href="' + esc(A.grupo) + '" target="_blank" rel="noopener">Grupo de WhatsApp</a></div>' +
+      '<p class="nota-juntos">' + esc((window.ENCENDIDO || {}).juntos || "") + '</p>';
     var be = $("#bEmpezar"); if (be) be.addEventListener("click", function(){ abrirDia(i, 0); });
   }
   function detalleDia(i){
@@ -183,7 +187,7 @@
       (x.santo ? '<div><h4>Palabra de los santos</h4><p>' + esc(x.santo.a) + '</p></div>' : '') +
       '<div><h4>Propósito</h4><p>' + esc(d.vivir) + '</p></div>' +
       '<div class="acciones">' + (ok
-        ? '<button class="btn vela" type="button" data-empezar="' + i + '">' + (vividos[d.f] ? 'Volver a vivir este día' : 'Empezar este día') + '</button><a class="btn linea" href="' + x.pdf + '" download="' + x.pdfNombre + '">Descargar el PDF</a>'
+        ? '<button class="btn vela" type="button" data-empezar="' + i + '">' + (vividos[d.f] ? 'Volver a vivir este día' : 'Empezar este día') + '</button><a class="btn linea" href="' + x.pdf + '" download="' + x.pdfNombre + '">Descargar el PDF</a><a class="btn linea" href="' + invitaWa(x) + '" target="_blank" rel="noopener">Compartir</a>'
         : '<span class="btn linea" aria-disabled="true">' + ICO.candado.replace('<svg', '<svg width="18" height="18"') + 'Se abre el ' + esc(DIA.fechaLarga(d.f)) + ' a las 12:00 a. m.</span>') +
       '</div></div>';
   }
@@ -259,11 +263,48 @@
       '<h1 class="e-titulo">' + esc(x.titulo) + '</h1>' +
       '<p class="cel">' + esc(x.cel) + '</p>' +
       '<p class="datos"><i aria-hidden="true"></i>Color litúrgico ' + esc(x.colorNombre.toLowerCase()) + '. ' + ORD[x.semana - 1] + ' semana: ' + esc(x.semanaNombre) + '.</p>' +
+      '<div class="acciones-portada"><a class="btn linea" href="' + x.pdf + '" download="' + x.pdfNombre + '">' + ICO.pdf + 'Descargar el PDF</a>' +
+        '<a class="btn linea" href="' + invitaWa(x) + '" target="_blank" rel="noopener">' + ICO.wa + 'Compartir</a></div>' +
+      '<p class="e-nota">' + esc((window.ENCENDIDO || {}).juntos || "") + '</p>' +
       '<p class="teclas">Quien guía avanza con <kbd>→</kbd> o <kbd>Espacio</kbd>, vuelve con <kbd>←</kbd> y pone pantalla completa con <kbd>F</kbd>.</p>' +
-      '</div>' + coronaHTML() + '</div>', { tipo: "portada" });
+      '</div>' + coronaHTML() + '</div>', { tipo: "portada", previa: !!x.enc });
+
+    var C = window.ENCENDIDO || {};
+    // Día 1: bienvenida y sentido de la corona
+    if (x.n === 1 && C.bienvenida) {
+      add(-1, "Bienvenidos", '<div class="centro">' + rub('Domingo 29 de noviembre, primer día') +
+        '<p class="e-titulo">' + esc(C.bienvenida.titulo) + '</p><p class="e-texto">' + esc(C.bienvenida.texto) + '</p>' +
+        '<p class="e-texto" style="margin-top:.8em"><em>' + esc(C.bienvenida.nota) + '</em></p></div>');
+      add(-1, "La corona de Adviento", '<div class="dos"><div>' + rub(esc(C.corona.titulo)) +
+        C.corona.puntos.map(function(p){ return '<p class="e-texto" style="margin:.5em 0">' + esc(p) + '</p>'; }).join("") +
+        '</div>' + coronaHTML() + '</div>', { previa: true });
+    }
 
     // I. Preparamos el corazón
     tarjetaPaso(0);
+    if (x.enc) {
+      // Domingo: rito de encendido de la vela antes de la meditación
+      add(0, "Domingo: encendemos la vela", '<div class="dos"><div>' + rub('Domingo de Adviento') +
+        '<p class="e-titulo">Encendemos ' + esc(x.enc.vela) + '</p>' +
+        '<p class="e-texto">' + esc(C.intro) + '</p></div>' + coronaHTML() + '</div>', { previa: true });
+      add(0, "Señal de la cruz", '<div class="centro">' +
+        '<svg class="cruz" viewBox="0 0 24 60" aria-hidden="true"><rect x="10" y="0" width="4" height="60" rx="1" fill="currentColor"/><rect x="0" y="16" width="24" height="4" rx="1" fill="currentColor"/></svg>' +
+        rub('Todos hacen la señal de la cruz.') + '<p class="e-grande">' + esc(E.signoCruz) + '</p>' +
+        rub('Quien guía:') + '<p class="e-texto">' + esc(C.versiculo[0]) + '</p>' + rub('Todos:') + '<p class="e-texto"><b>' + esc(C.versiculo[1]) + '</b></p></div>');
+      add(0, "Monición", '<div>' + rub('Quien guía, despacio:') + '<p class="e-grande">' + esc(x.enc.monicion) + '</p></div>');
+      add(0, "Lectura breve: " + x.enc.lectura.cita, '<div class="centro">' + rub('Escuchamos la Palabra de Dios. ' + esc(x.enc.lectura.cita)) +
+        '<p class="e-titulo">«' + esc(x.enc.lectura.texto) + '»</p>' + rub('Palabra de Dios. Todos: Te alabamos, Señor.') + '</div>');
+      if (x.bendicion) add(0, "Bendición de la corona", '<div>' + rub(esc(x.bendicion.rubrica)) +
+        '<p class="e-medio">' + esc(x.bendicion.texto) + '</p></div>');
+      add(0, "Oración para encender la vela", '<div class="dos"><div>' +
+        rub('Se enciende ' + esc(x.enc.vela) + (x.semana > 1 ? ', con las de los domingos anteriores' : '') + ', mientras quien guía reza:') +
+        '<p class="e-texto" style="font-size:1.2em;max-width:44ch">' + esc(x.enc.oracion) + '</p>' +
+        '<button class="btn vela" type="button" data-accion="encender" style="margin-top:1.1em">Encender la vela</button>' +
+        '</div>' + coronaHTML() + '</div>', { tipo: "vela" });
+      add(0, "Ven, Señor Jesús", '<div class="centro">' + rub('Con la vela encendida, todos dicen juntos:') +
+        '<p class="e-titulo">' + esc(E.invocacion) + '.</p>' +
+        '<p class="e-texto">Maranatha. Con la luz encendida empezamos la meditación de hoy.</p></div>');
+    } else {
     add(0, "Encendemos la vela", '<div class="dos"><div>' +
       rub('Se enciende ' + esc(VELA_TXT[x.semana] || "la vela") + (x.semana > 1 ? ', con las de las semanas anteriores' : '') + '.') +
       '<p class="e-grande">Cristo es la luz que viene a nuestra noche.</p>' +
@@ -277,6 +318,7 @@
     add(0, "Ven, Señor Jesús", '<div class="centro">' + rub('Todos dicen juntos:') +
       '<p class="e-titulo">' + esc(E.invocacion) + '.</p>' +
       '<p class="e-texto">Maranatha. Así rezaban los primeros cristianos mientras esperaban al Señor.</p></div>');
+    }
     if (x.ant) add(0, "Antífona «" + x.ant.t + "»", '<div>' + rub('Antífona que la Iglesia canta hoy en Vísperas') +
       '<p class="e-grande">' + esc(x.ant.texto) + '</p></div>');
 
@@ -423,6 +465,8 @@
         var hacer = function(){ if (!s.pendiente) return; s.pendiente = false; sig.classList.remove("apagada"); fig.classList.remove("pide"); btnV.textContent = "La vela está encendida"; btnV.disabled = true; };
         sig.addEventListener("click", hacer); btnV.addEventListener("click", hacer);
         s.accion = hacer;
+      } else if (s.previa) {
+        encender(velasTv, n - 1);
       } else {
         encender(velasTv, 0);
         if (reducido) encender(velasTv, n);
@@ -487,6 +531,12 @@
   }
 
   /* ---------- 4. Día vivido ---------- */
+  function invitaWa(x){
+    var t = "🕯️ Adviento día a día con Divina Data\nDía " + x.n + " de 26: «" + x.titulo + "» (" + x.fecha + ").\n\n" +
+            ((window.ENCENDIDO || {}).juntos || "Lo vivimos juntos cada noche a las 10:00 p. m.") + "\n\nEntra aquí: " + URL_PAGINA +
+            (A.grupo ? "\nGrupo de WhatsApp: " + A.grupo : "");
+    return "https://wa.me/?text=" + encodeURIComponent(t);
+  }
   function enlaceWa(x){
     var t = "🕯️ Hoy vivimos el día " + x.n + " del Adviento con Divina Data: «" + x.titulo + "».\n\n" +
             "Mi propósito: " + x.vivir + "\n\nRecorre la ruta de oración de cada día y conoce todo lo que ofrece Divina Data: " + URL_PAGINA;
