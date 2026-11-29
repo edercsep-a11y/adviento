@@ -65,6 +65,20 @@ h1{font-family:var(--display);font-weight:600;font-size:34pt;line-height:1;margi
 .r-vida b{color:var(--oro)}
 .r-preg{margin:0;padding-left:5mm;display:grid;gap:1.4mm;list-style:upper-roman}
 .r-preg li::marker{color:var(--rubrica);font-family:var(--display);font-weight:600}
+.r-ancho{grid-column:1/-1}
+.r-jac{border-top:0;border:.8pt solid var(--oro-claro);border-radius:2.5mm;background:rgba(233,201,142,.16);padding:3.4mm 5mm;margin:1mm 0 3mm;display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.r-jac h3{font-size:11.6pt}
+.r-jac .r-grande{font-size:15pt}
+.r-jac small{display:block;font-size:8.4pt;color:var(--tinta-2);margin-top:1mm}
+.retos-cab{grid-column:1/-1;border-top:0;padding:0 0 1mm}
+.retos-cab h2{font-family:var(--display);font-weight:600;font-size:22pt;line-height:1;margin:0 0 1.5mm;color:var(--tinta)}
+.retos-cab p{margin:0;color:var(--tinta-2);font-size:9.6pt}
+.r-tabla{width:100%;border-collapse:collapse;font-size:9.3pt;line-height:1.34}
+.r-tabla th{text-align:left;vertical-align:top;width:31%;padding:1.3mm 3mm 1.3mm 0;font-weight:700;color:var(--violeta);font-size:8.8pt}
+.r-tabla td{vertical-align:top;padding:1.3mm 0}
+.r-tabla tr + tr th,.r-tabla tr + tr td{border-top:.4pt solid rgba(30,24,56,.1)}
+.r-tabla .casilla{display:inline-block;width:3mm;height:3mm;border:.6pt solid var(--tinta-2);border-radius:.6mm;margin-right:1.6mm;vertical-align:-.4mm}
+.mi-reto i{display:block;height:8mm;border-bottom:.5pt solid rgba(30,24,56,.2)}
 .notas{grid-column:1/-1;break-inside:avoid;border-top:.6pt solid var(--linea);padding:3.2mm 0 0}
 .notas h3{margin:0 0 .5mm;font-family:var(--display);font-style:italic;font-weight:600;font-size:12.6pt;color:var(--rubrica)}
 .notas i{display:block;height:8.5mm;border-bottom:.5pt solid rgba(30,24,56,.2)}
@@ -78,6 +92,7 @@ h1{font-family:var(--display);font-weight:600;font-size:34pt;line-height:1;margi
 <script src="ruta.js?v=20261123d"></script>
 <script src="encuentro-datos.js?v=20261123d"></script>
 <script src="encendido.js?v=20261129a"></script>
+<script src="retos.js?v=20261129a"></script>
 <script src="resumen.js?v=20261123d"></script>
 <script>
 (function(){
@@ -101,9 +116,21 @@ h1{font-family:var(--display);font-weight:600;font-size:34pt;line-height:1;margi
     document.getElementById("paginas").appendChild(pg);
     return pg.querySelector(".hoja");
   }
+  var RT = (window.RETOS || {})[x.f], ET = window.RETOS_ETQ;
+  function tabla(etq, filas){ return '<table class="r-tabla"><tbody>' + filas.map(function(t, k){ return '<tr><th>' + esc(etq[k]) + '</th><td><span class="casilla"></span>' + esc(t) + '</td></tr>'; }).join("") + '</tbody></table>'; }
+  var jac = RT ? '<section class="r-bloque r-ancho r-jac"><div><h3>Jaculatoria del día</h3><p class="r-grande">«' + esc(RT.jac) + '»</p><small>Repítela en silencio varias veces durante el día.</small></div>' +
+    '<div><h3>Frase para hoy</h3><p class="r-grande">«' + esc(RT.frase.t) + '»</p><small>' + esc(RT.frase.a) + '</small></div></section>' : '';
+  var retos = RT ? '<section class="r-bloque retos-cab"><h2>Retos y compromisos de Adviento</h2><p>Busca tu reto según tu edad, tu estado de vida, tu familia o tu grado escolar, y marca la casilla cuando lo cumplas. Puedes hacerlo solo, pero el Adviento se vive mejor juntos: cada noche a las 10:00 p. m.</p></section>' +
+    '<section class="r-bloque r-ancho"><h3>Según tu edad</h3>' + tabla(ET.edad, RT.edad) + '</section>' +
+    '<section class="r-bloque r-ancho"><h3>Según tu estado de vida y tu comunidad</h3>' + tabla(ET.vida, RT.vida) + '</section>' +
+    '<section class="r-bloque r-ancho"><h3>En familia, según cuántos son</h3>' + tabla(ET.fam, RT.fam) + '</section>' +
+    '<section class="r-bloque r-ancho"><h3>En el colegio: Inicial y Primaria</h3>' + tabla(ET.cole.slice(0, 9), RT.cole.slice(0, 9)) + '</section>' +
+    '<section class="r-bloque r-ancho"><h3>En el colegio: Secundaria</h3>' + tabla(ET.cole.slice(9), RT.cole.slice(9)) + '</section>' +
+    '<section class="r-bloque r-ancho mi-reto"><h3>Mi reto personal para hoy</h3><i></i><i></i></section>' : '';
   var tmp = document.createElement("div");
-  tmp.innerHTML = DIA.resumen(x) + '<section class="notas"><h3>Lo que Dios me dijo hoy</h3><i></i><i></i><i></i></section>' +
+  tmp.innerHTML = DIA.resumen(x) + retos + '<section class="notas"><h3>Lo que Dios me dijo hoy</h3><i></i><i></i><i></i></section>' +
     '<p class="cierre"><b>«Ven, Señor Jesús»</b> Maranatha. Cada noche a las 10:00 p. m. rezamos juntos.</p>';
+  if (jac) { var j = document.createElement("div"); j.innerHTML = jac; var ref = tmp.querySelector(".r-clave"); tmp.insertBefore(j.firstChild, ref ? ref.nextSibling : tmp.firstChild); }
   var bloques = [].slice.call(tmp.children);
   var hoja = pagina(1), n = 1;
   hoja.innerHTML = '<header class="cab"><img src="img/logo-oscuro.png" alt="Divina Data"><div class="der"><b>Día ' + x.n + ' de 26</b>Encuentro de Adviento 2026</div></header>' +
@@ -111,6 +138,7 @@ h1{font-family:var(--display);font-weight:600;font-size:34pt;line-height:1;margi
       '<p class="datos"><i></i>Color litúrgico ' + esc(x.colorNombre.toLowerCase()) + '. ' + ["Primera","Segunda","Tercera","Cuarta"][x.semana - 1] + ' semana: ' + esc(x.semanaNombre) + '.</p></div>' + sello + '</section><div class="cuerpo"></div>';
   var cuerpo = hoja.querySelector(".cuerpo");
   bloques.forEach(function(b){
+    if (b.classList.contains("salto") && cuerpo.children.length) { hoja = pagina(++n); hoja.innerHTML = '<div class="cuerpo"></div>'; cuerpo = hoja.querySelector(".cuerpo"); }
     cuerpo.appendChild(b);
     if (hoja.scrollHeight > hoja.clientHeight + 1) {
       cuerpo.removeChild(b);
