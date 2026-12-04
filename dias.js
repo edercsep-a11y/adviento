@@ -62,7 +62,7 @@ window.ADVIENTO = {
       lects: [["1.ª lectura", "Is 26,1-6"], ["Salmo", "Sal 117"], ["Evangelio", "Mt 7,21.24-27"]],
       aprende: { t: "El patrono de las misiones", p: "San Francisco Javier, compañero de san Ignacio de Loyola, llevó el Evangelio hasta la India y Japón. La Iglesia lo celebra como patrono de las misiones." },
       vivir: "Elige una cosa concreta que vas a cumplir todo el Adviento. Esa será tu roca.",
-      video: "" },
+      video: "video/dia-05.mp4" },
 
     { f: "2026-12-04", cel: "Viernes de la I semana de Adviento", rango: "Feria", color: "morado",
       titulo: "Dos ciegos que gritan",
