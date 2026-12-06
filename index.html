@@ -195,7 +195,7 @@ a{color:inherit}
 .lect .et{font-size:14px;font-weight:700;color:rgba(243,236,221,.65)}
 .lect .ci{font-weight:700;font-size:19px;margin:2px 0 6px}
 .lect .re{font-size:18px;color:rgba(243,236,221,.9)}
-.btn-lect{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:12px 18px;min-height:48px;border-radius:999px;border:1.5px solid var(--llama-suave);color:var(--llama-suave);font-size:17px;font-weight:700;text-decoration:none;line-height:1.2}
+.btn-lect{background:transparent;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:12px 18px;min-height:48px;border-radius:999px;border:1.5px solid var(--llama-suave);color:var(--llama-suave);font-size:17px;font-weight:700;text-decoration:none;line-height:1.2}
 .btn-lect:hover,.btn-lect:focus-visible{background:var(--llama-suave);color:#1B1530}
 .btn-lect:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .leer{font-size:16px;font-weight:700;color:var(--llama-suave);text-underline-offset:4px}
@@ -487,6 +487,7 @@ footer{background:var(--papel);color:var(--tinta-suave);padding:0 clamp(18px,5vw
 <script src="encendido.js?v=20261203a"></script>
 <script src="guia/disponibles.js?v=20261203a"></script>
 <script src="ruta.js?v=20261203a"></script>
+<script src="lector.js?v=20261205a"></script>
 <script>
 (function(){
   "use strict";
@@ -714,7 +715,7 @@ footer{background:var(--papel);color:var(--tinta-suave);padding:0 clamp(18px,5vw
       '<div class="caja"><h5><small>Hoy celebramos</small>' + d.cel + '</h5><p>' + d.aprende.p + '</p></div>';
     }
     if (k === 1) {
-      var h = '<h4>' + PASOS[1] + '</h4><p class="guia">Lee despacio en tu Biblia o en el enlace. Aquí tienes de qué trata cada lectura.</p>';
+      var h = '<h4>' + PASOS[1] + '</h4><p class="guia">Lee despacio en tu Biblia o con el botón de cada lectura. Aquí tienes de qué trata cada lectura.</p>';
       for (var j = 0; j < ev; j++) h += '<div class="lect"><p class="et">' + d.lects[j][0] + '</p><p class="ci">' + d.lects[j][1] + '</p><p class="re">' + (r.res[j] || "") + '</p>' + btnLeer(d, d.lects[j][0]) + '</div>';
       return h + (d.f === "2026-12-12" ? linkLeer(d) : "");
     }
@@ -739,7 +740,7 @@ footer{background:var(--papel);color:var(--tinta-suave);padding:0 clamp(18px,5vw
   function btnLeer(d, et){
     if (d.f === "2026-12-12") return "";
     var que = /salmo/i.test(et) ? "el salmo completo" : /evangelio/i.test(et) ? "el Evangelio completo" : "la lectura completa";
-    return '<a class="btn-lect" href="https://www.ewtn.com/es/catolicismo/lecturas/' + d.f + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 6.5C10.3 5.3 7.9 4.7 5 4.7c-.8 0-1.6.1-2.3.2v13.6c.7-.1 1.5-.2 2.3-.2 2.9 0 5.3.6 7 1.8 1.7-1.2 4.1-1.8 7-1.8.8 0 1.6.1 2.3.2V4.9c-.7-.1-1.5-.2-2.3-.2-2.9 0-5.3.6-7 1.8zm-1 11c-1.6-.7-3.6-1.1-6-1.1H4.5V6.6H5c2.4 0 4.4.5 6 1.4zm8.5-1.1H19c-2.4 0-4.4.4-6 1.1V8c1.6-.9 3.6-1.4 6-1.4h.5z"/></svg>Leer ' + que + '</a>';
+    return '<button type="button" class="btn-lect" data-lector-f="' + d.f + '" data-lector-et="' + et + '"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 6.5C10.3 5.3 7.9 4.7 5 4.7c-.8 0-1.6.1-2.3.2v13.6c.7-.1 1.5-.2 2.3-.2 2.9 0 5.3.6 7 1.8 1.7-1.2 4.1-1.8 7-1.8.8 0 1.6.1 2.3.2V4.9c-.7-.1-1.5-.2-2.3-.2-2.9 0-5.3.6-7 1.8zm-1 11c-1.6-.7-3.6-1.1-6-1.1H4.5V6.6H5c2.4 0 4.4.5 6 1.4zm8.5-1.1H19c-2.4 0-4.4.4-6 1.1V8c1.6-.9 3.6-1.4 6-1.4h.5z"/></svg>Leer ' + que + '</button>';
   }
   function linkLeer(d){
     return d.f === "2026-12-12"

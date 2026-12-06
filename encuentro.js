@@ -341,7 +341,7 @@
       add(1, l.etiqueta + ": " + l.cita, '<div>' + rub(esc(l.etiqueta)) +
         '<p class="e-cita">' + esc(l.cita) + '</p><span class="e-nota">Se proclama el texto en voz alta desde la Biblia.</span>' +
         '<p class="e-medio">' + esc(l.res) + '</p>' +
-        (x.lecturasUrl ? '<a class="enlace-lect" href="' + x.lecturasUrl + '" target="_blank" rel="noopener">' + (/salmo/i.test(l.etiqueta) ? 'Leer el salmo completo' : 'Leer la lectura completa') + '</a>' : '') + '</div>');
+        (x.lecturasUrl ? '<button type="button" class="enlace-lect" data-lector-f="' + x.f + '" data-lector-et="' + l.etiqueta + '">' + (/salmo/i.test(l.etiqueta) ? 'Leer el salmo completo' : 'Leer la lectura completa') + '</button>' : '') + '</div>');
     });
 
     // III. Acogemos el Evangelio
@@ -350,7 +350,7 @@
       '<p class="e-cita">' + esc(x.evangelio.cita) + '</p><span class="e-nota">Se proclama el Evangelio del día.</span>' +
       '<p class="e-medio">' + esc(x.evangelio.res) + '</p>' +
       '<p class="e-amen">Palabra del Señor. <span class="R" aria-hidden="true">R</span>Gloria a ti, Señor Jesús.</p>' +
-      (x.lecturasUrl ? '<a class="enlace-lect" href="' + x.lecturasUrl + '" target="_blank" rel="noopener">Leer el Evangelio completo</a>' : '') + '</div>');
+      (x.lecturasUrl ? '<button type="button" class="enlace-lect" data-lector-f="' + x.f + '" data-lector-et="Evangelio">Leer el Evangelio completo</button>' : '') + '</div>');
     var vid = idVideo(x.video), mp4 = /\.mp4(\?|$)/i.test(x.video || "") ? (/^(https?:)?\//.test(x.video) ? x.video : "/adviento/" + x.video) : "";
     add(2, "Video del día", '<div class="video-marco' + (vid || mp4 ? '' : ' video-vacio') + '">' +
       (mp4 ? '<video controls playsinline preload="metadata" src="' + mp4 + '" title="Video del día ' + x.n + '"></video>' : vid ? '<iframe src="https://www.youtube-nocookie.com/embed/' + vid + '?rel=0&modestbranding=1" title="Video del día ' + x.n + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>'
